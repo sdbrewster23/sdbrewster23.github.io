@@ -1,2511 +1,456 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Sam Brewster | Engineering Portfolio</title>
-
-    <meta name="description"
-          content="Engineering portfolio of Sam Brewster, featuring mechanical design, robotics, product development, experimental R&D and medical device engineering.">
-
-    <style>
-
-        /* =====================================================
-           1. GLOBAL DESIGN SETTINGS
-           ===================================================== */
-
-        :root {
-            --graphite: #101820;
-            --navy: #1C2B39;
-            --white: #FFFFFF;
-            --background: #F4F6F8;
-            --gray: #64748B;
-            --light-gray: #A5B4C3;
-            --border: #DCE2E8;
-            --cyan: #36B8C9;
-            --dark-cyan: #20747F;
-
-            --max-width: 1200px;
-
-            --font-main:
-                "Segoe UI", Arial, sans-serif;
-
-            --font-technical:
-                Consolas, "Courier New", monospace;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 100px;
-        }
-
-        body {
-            margin: 0;
-            background: var(--background);
-            color: var(--graphite);
-            font-family: var(--font-main);
-            line-height: 1.65;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        button, a {
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        a:focus-visible {
-            outline: 3px solid var(--cyan);
-            outline-offset: 5px;
-        }
-
-        .container {
-            width: min(
-                var(--max-width),
-                calc(100% - 64px)
-            );
-            margin: 0 auto;
-        }
-
-        h1, h2, h3, h4 {
-            line-height: 1.2;
-            margin: 0;
-        }
-
-        h2 {
-            font-size: clamp(30px, 4vw, 42px);
-            letter-spacing: -0.035em;
-        }
-
-        p {
-            margin: 0;
-            color: var(--gray);
-        }
-
-        .technical-label {
-            font-family: var(--font-technical);
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--dark-cyan);
-        }
-
-        .section-heading {
-            max-width: 750px;
-            margin-bottom: 36px;
-        }
-
-        .section-heading h2 {
-            margin-top: 12px;
-            margin-bottom: 14px;
-        }
-
-        .section-heading p {
-            font-size: 16px;
-        }
-
-
-        /* =====================================================
-           2. NAVIGATION
-           ===================================================== */
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: var(--graphite);
-            color: var(--white);
-            border-bottom: 1px solid #334352;
-        }
-
-        .navigation {
-            min-height: 74px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .brand-mark {
-            font-size: 27px;
-            font-weight: 800;
-            color: var(--cyan);
-            letter-spacing: -0.06em;
-        }
-
-        .brand-description {
-            font-family: var(--font-technical);
-            font-size: 11px;
-            letter-spacing: 0.06em;
-            color: var(--light-gray);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 25px;
-        }
-
-        .nav-links a {
-            font-size: 14px;
-            color: #C4CDD6;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--cyan);
-        }
-
-
-        /* =====================================================
-           3. HERO / INTRODUCTION
-           ===================================================== */
-
-        .hero {
-            position: relative;
-            overflow: hidden;
-            background-color: var(--graphite);
-
-            background-image:
-                linear-gradient(
-                    rgba(255,255,255,0.025) 1px,
-                    transparent 1px
-                ),
-                linear-gradient(
-                    90deg,
-                    rgba(255,255,255,0.025) 1px,
-                    transparent 1px
-                );
-
-            background-size: 40px 40px;
-            color: var(--white);
-        }
-
-        .hero-layout {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            align-items: center;
-            gap: 45px;
-            padding-top: 95px;
-            padding-bottom: 80px;
-        }
-
-        .hero .technical-label {
-            color: var(--cyan);
-        }
-
-        .hero h1 {
-            font-size: clamp(55px, 7vw, 96px);
-            letter-spacing: -0.055em;
-            margin-top: 18px;
-            margin-bottom: 18px;
-        }
-
-        .hero-subtitle {
-            font-size: clamp(22px, 3vw, 32px);
-            color: #DCE5EB;
-            line-height: 1.35;
-            font-weight: 500;
-            margin-bottom: 22px;
-        }
-
-        .hero-description {
-            max-width: 680px;
-            font-size: 17px;
-            color: var(--light-gray);
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 30px;
-        }
-
-        .button {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 21px;
-            border-radius: 5px;
-            border: 1px solid var(--graphite);
-            font-size: 14px;
-            font-weight: 600;
-
-            transition:
-                background 0.2s,
-                color 0.2s,
-                border-color 0.2s,
-                transform 0.2s;
-        }
-
-        .button:hover {
-            transform: translateY(-2px);
-        }
-
-        .button-primary {
-            background: var(--cyan);
-            border-color: var(--cyan);
-            color: var(--graphite);
-        }
-
-        .button-primary:hover {
-            background: #69CFDB;
-        }
-
-        .button-outline {
-            border-color: var(--gray);
-            color: var(--white);
-        }
-
-        .button-outline:hover {
-            border-color: var(--cyan);
-            color: var(--cyan);
-        }
-
-        .button-light {
-            border-color: var(--border);
-            background: var(--white);
-        }
-
-        .button-light:hover {
-            border-color: var(--dark-cyan);
-            color: var(--dark-cyan);
-        }
-
-        .hero-graphic {
-            width: 100%;
-            max-width: 420px;
-            justify-self: center;
-        }
-
-        .hero-graphic svg {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        .hero-graphic-caption {
-            margin-top: 12px;
-            text-align: center;
-            font-family: var(--font-technical);
-            color: var(--gray);
-            font-size: 11px;
-            letter-spacing: 0.08em;
-        }
-
-
-        /* =====================================================
-           4. PROFESSIONAL HIGHLIGHTS
-           ===================================================== */
-
-        .statistics {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            padding: 28px 0 40px;
-            border-top: 1px solid #334352;
-        }
-
-        .statistic {
-            padding: 0 24px;
-            border-left: 1px solid #334352;
-        }
-
-        .statistic:first-child {
-            padding-left: 0;
-            border-left: none;
-        }
-
-        .statistic-value {
-            font-size: 36px;
-            line-height: 1.2;
-            font-weight: 700;
-            color: var(--white);
-        }
-
-        .statistic-label {
-            color: var(--light-gray);
-            font-size: 13px;
-            margin-top: 7px;
-        }
-
-
-        /* =====================================================
-           5. ENGINEERING PROJECTS
-           ===================================================== */
-
-        .page-section {
-            padding: 80px 0;
-        }
-
-        .project-category {
-            margin-top: 45px;
-        }
-
-        .category-heading {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 24px;
-        }
-
-        .category-number {
-            color: var(--dark-cyan);
-            font-family: var(--font-technical);
-            font-size: 13px;
-        }
-
-        .category-heading h3 {
-            font-size: 23px;
-            letter-spacing: -0.025em;
-        }
-
-        .category-line {
-            height: 1px;
-            background: var(--border);
-            flex: 1;
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .project-card {
-            display: flex;
-            flex-direction: column;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            overflow: hidden;
-
-            transition:
-                transform 0.2s,
-                border-color 0.2s,
-                box-shadow 0.2s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--cyan);
-            box-shadow: 0 10px 30px rgba(16,24,32,0.08);
-        }
-
-        .project-media {
-            position: relative;
-            aspect-ratio: 16 / 10;
-            overflow: hidden;
-
-            background-color: var(--navy);
-
-            background-image:
-                linear-gradient(
-                    rgba(255,255,255,0.045) 1px,
-                    transparent 1px
-                ),
-                linear-gradient(
-                    90deg,
-                    rgba(255,255,255,0.045) 1px,
-                    transparent 1px
-                );
-
-            background-size: 24px 24px;
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .project-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            background: var(--white);
-        }
-
-        .project-diagram {
-            width: 58%;
-            height: 75%;
-            color: var(--cyan);
-        }
-
-        .media-caption {
-            position: absolute;
-            bottom: 12px;
-            right: 15px;
-            color: var(--light-gray);
-            font-family: var(--font-technical);
-            font-size: 10px;
-            letter-spacing: 0.05em;
-        }
-
-        .project-body {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            padding: 23px;
-        }
-
-        .project-body h3 {
-            font-size: 20px;
-            margin-top: 10px;
-            margin-bottom: 12px;
-        }
-
-        .project-body p {
-            font-size: 14px;
-            line-height: 1.65;
-            margin-bottom: 20px;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 22px;
-        }
-
-        .tag {
-            display: inline-block;
-            padding: 4px 9px;
-            background: #EDF2F5;
-            color: #475569;
-            font-family: var(--font-technical);
-            font-size: 10px;
-            border-radius: 3px;
-        }
-
-        .project-link {
-            margin-top: auto;
-            padding-top: 14px;
-            border-top: 1px solid var(--border);
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--dark-cyan);
-        }
-
-        .project-link::after {
-            content: " →";
-        }
-
-        .project-card:hover .project-link {
-            color: var(--graphite);
-        }
-
-        .section-button {
-            display: flex;
-            justify-content: center;
-            margin-top: 35px;
-        }
-
-
-        /* =====================================================
-           6. PROFESSIONAL EXPERIENCE
-           ===================================================== */
-
-        .experience-section {
-            background: #E9EEF2;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .experience-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .experience-card {
-            display: flex;
-            flex-direction: column;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-top: 4px solid var(--cyan);
-            border-radius: 5px;
-            padding: 28px;
-
-            transition:
-                transform 0.2s,
-                box-shadow 0.2s;
-        }
-
-        .experience-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(16,24,32,0.08);
-        }
-
-        .company-name {
-            font-size: 29px;
-            font-weight: 750;
-            letter-spacing: -0.035em;
-            margin-top: 18px;
-            margin-bottom: 15px;
-        }
-
-        .company-position {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .company-location {
-            font-size: 13px;
-            color: var(--gray);
-            margin-bottom: 18px;
-        }
-
-        .experience-card p {
-            font-size: 14px;
-            margin-bottom: 22px;
-        }
-
-
-        /* =====================================================
-           7. ABOUT ME
-           ===================================================== */
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 60px;
-            align-items: start;
-        }
-
-        .about-text p {
-            margin-bottom: 18px;
-        }
-
-        .education-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--cyan);
-            padding: 28px;
-            border-radius: 5px;
-        }
-
-        .education-card h3 {
-            font-size: 22px;
-            margin: 12px 0;
-        }
-
-        .education-card p {
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
-
-        .education-details {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
-        }
-
-
-        /* =====================================================
-           8. TECHNICAL CAPABILITIES
-           ===================================================== */
-
-        .skills-section {
-            padding-top: 0;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
-        }
-
-        .skill-card {
-            padding: 24px;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 5px;
-        }
-
-        .skill-card h3 {
-            font-size: 17px;
-            margin: 12px 0;
-        }
-
-        .skill-card p {
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-
-        /* =====================================================
-           9. RESUME AND CONTACT
-           ===================================================== */
-
-        .contact-section {
-            background: var(--navy);
-            color: var(--white);
-        }
-
-        .contact-section .technical-label {
-            color: var(--cyan);
-        }
-
-        .contact-section p {
-            color: var(--light-gray);
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-        }
-
-        .contact-grid h2 {
-            margin: 12px 0 20px;
-        }
-
-        .contact-grid p {
-            margin-bottom: 24px;
-        }
-
-        .contact-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-
-        /* =====================================================
-           10. FOOTER
-           ===================================================== */
-
-        footer {
-            background: var(--graphite);
-            color: var(--light-gray);
-            padding: 30px 0;
-            border-top: 1px solid #334352;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            font-size: 13px;
-        }
-
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .footer-links a:hover {
-            color: var(--cyan);
-        }
-
-
-        /* =====================================================
-           11. RESPONSIVE LAYOUT
-           ===================================================== */
-
-        @media (max-width: 1000px) {
-
-            .project-grid,
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .hero-layout {
-                grid-template-columns: 1.4fr 1fr;
-                gap: 20px;
-            }
-
-            .experience-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .navigation {
-                flex-wrap: wrap;
-                padding: 16px 0;
-            }
-
-        }
-
-        @media (max-width: 700px) {
-
-            .container {
-                width: calc(100% - 36px);
-            }
-
-            header {
-                position: relative;
-            }
-
-            .nav-links {
-                gap: 15px;
-            }
-
-            .nav-links a {
-                font-size: 13px;
-            }
-
-            .hero-layout {
-                grid-template-columns: 1fr;
-                padding-top: 55px;
-                padding-bottom: 40px;
-            }
-
-            .hero-graphic {
-                max-width: 240px;
-            }
-
-            .hero-description {
-                font-size: 15px;
-            }
-
-            .statistics {
-                gap: 12px;
-                padding-bottom: 30px;
-            }
-
-            .statistic {
-                padding: 0 10px;
-            }
-
-            .statistic-value {
-                font-size: 27px;
-            }
-
-            .statistic-label {
-                font-size: 11px;
-            }
-
-            .project-grid,
-            .experience-grid,
-            .skills-grid,
-            .about-grid,
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .about-grid,
-            .contact-grid {
-                gap: 30px;
-            }
-
-            .page-section {
-                padding: 50px 0;
-            }
-
-            .skills-section {
-                padding-top: 0;
-            }
-
-            .category-heading h3 {
-                font-size: 19px;
-            }
-
-            .category-line {
-                display: none;
-            }
-
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            html {
-                scroll-behavior: auto;
-            }
-
-            * {
-                transition: none !important;
-            }
-
-        }
-
-    </style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sam Brewster — Mechanical Design, Robotics and Product Development. Engineering projects and medical device industry experience.">
+  <title>Sam Brewster | Engineering Portfolio</title>
+  <style>
+    /* Shared visual identity; can be moved to style.css later. */
+    :root {
+      --graphite:#101820; --navy:#1C2B39; --paper:#F4F6F8;
+      --steel:#64748B; --cyan:#36B8C9; --dark-cyan:#206E79;
+      --white:#FFFFFF; --line:#DCE2E8; --muted-light:#B5C2CE;
+      --mono:Consolas,"Courier New",monospace;
+    }
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth;scroll-padding-top:110px}
+    body {margin:0;background:var(--paper);color:var(--graphite);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+    a {color:inherit;text-decoration:none}
+    a:focus-visible,summary:focus-visible {outline:3px solid var(--cyan);outline-offset:4px}
+    img {display:block;max-width:100%}
+    h1,h2,h3,h4,p,figure {margin:0}
+    h1,h2,h3,h4 {line-height:1.2}
+    p {color:#526174}
+    .container {width:min(1200px,calc(100% - 64px));margin:auto}
+    .technical-label {font:600 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dark-cyan)}
+    .section {padding:76px 0}
+    .section-heading {max-width:800px;margin-bottom:32px}
+    .section-heading h2 {font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;margin:10px 0 14px}
+    .section-heading p {font-size:16px}
+    .skip {position:absolute;left:12px;top:-100px;background:white;padding:12px;z-index:200}
+    .skip:focus {top:12px}
+    /* Navigation */
+    header {position:sticky;top:0;z-index:100;background:var(--graphite);color:white;border-bottom:1px solid #344452}
+    .nav {display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+    .brand {display:flex;align-items:center;gap:12px;white-space:nowrap}
+    .brand strong {color:var(--cyan);font-size:29px;letter-spacing:-.06em}
+    .brand span {font:600 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted-light)}
+    nav {display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+    nav a {font-size:14px;color:#D2DBE3}
+    nav a:hover,nav a[aria-current] {color:var(--cyan)}
+    /* Hero and professional highlights */
+    .hero {background-color:var(--graphite);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:40px 40px;color:white}
+    .hero-grid {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:60px;align-items:center;padding:78px 0 56px}
+    .hero .technical-label,.contact .technical-label {color:var(--cyan)}
+    .hero h1 {font-size:clamp(48px,7vw,88px);letter-spacing:-.055em;margin:13px 0 17px}
+    .subtitle {font-size:clamp(19px,2.4vw,26px);font-weight:600;color:#E0E8EF;line-height:1.4;margin-bottom:20px}
+    .hero p,.contact p {color:var(--muted-light)}
+    .intro {font-size:17px;max-width:680px}
+    .portrait {max-width:360px;width:100%;justify-self:center;position:relative}
+    .portrait img {width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 36%;border:1px solid #506274;border-radius:8px;background:var(--navy)}
+    .portrait figcaption {font:11px/1.5 var(--mono);letter-spacing:.08em;color:var(--muted-light);text-align:center;margin-top:12px}
+    .interests {margin-top:25px}
+    .interest-list {display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:9px 0 0}
+    .interest-list li {font-size:12px;border:1px solid #3B4B5B;border-radius:4px;padding:4px 9px;color:#D5DFE7}
+    .hero-buttons {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:27px}
+    .button {display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 17px;border:1px solid var(--dark-cyan);border-radius:5px;font-size:14px;font-weight:600;text-align:center;transition:background .18s,color .18s,transform .18s}
+    .hero .button,.contact .button {border-color:var(--cyan);color:var(--cyan);background:transparent}
+    .button:hover {transform:translateY(-2px);background:var(--dark-cyan);color:white}
+    .hero .button:hover,.contact .button:hover {background:var(--cyan);color:var(--graphite)}
+    .hero-buttons .button {padding:12px 8px;min-height:52px;line-height:1.35}
+    .highlights {display:grid;grid-template-columns:1.65fr .75fr 1fr 1.1fr;border-top:1px solid #344452;padding:30px 0 38px;gap:0}
+    .stat {padding:0 22px;border-left:1px solid #344452;min-width:0}
+    .stat:first-child {border-left:0;padding-left:0}
+    .stat strong {display:block;font-size:clamp(22px,2.8vw,34px);line-height:1.2;letter-spacing:-.025em}
+    .stat span {display:block;color:var(--muted-light);font-size:13px;margin-top:6px}
+    .stat.school strong {font-size:clamp(18px,2vw,25px)}
+    /* Project and experience cards */
+    .category {margin-top:35px;min-width:0}
+    .category-heading {display:flex;align-items:center;gap:12px;font-size:21px;margin-bottom:17px;letter-spacing:-.02em}
+    .category-heading:after {content:"";height:1px;background:var(--line);flex:1;min-width:8px}
+    .project-grid,.experience-grid {display:grid;gap:22px}
+    .columns-1 {grid-template-columns:minmax(0,1fr)}
+    .columns-2 {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .columns-3,.experience-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+    .paired-categories {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .paired-categories .category {display:flex;flex-direction:column}
+    .paired-categories .category-heading {flex:1;align-items:flex-start}
+    .paired-categories .project-grid {flex:1}
+    .project-card,.experience-card {display:flex;flex-direction:column;min-width:0;background:white;border:1px solid var(--line);border-radius:7px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+    .project-card:hover,.experience-card:hover {transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 12px 28px #10182012}
+    .project-media {aspect-ratio:16/10;background:#071B33;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .project-media img {width:100%;height:100%;object-fit:contain}
+    .card-body {display:flex;flex-direction:column;flex:1;padding:23px}
+    .card-body h4 {font-size:21px;letter-spacing:-.02em;margin:8px 0 12px}
+    .card-body p,.experience-card p {font-size:15px;line-height:1.65;margin-bottom:20px}
+    .tags {display:flex;flex-wrap:wrap;gap:6px;margin-bottom:19px}
+    .tag {background:#EAF0F4;color:#435365;font:11px/1.5 var(--mono);padding:5px 8px;border-radius:3px}
+    .card-link {display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:13px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--dark-cyan)}
+    .experience {background:#E9EEF2;border-block:1px solid var(--line)}
+    .experience-card {border-top:4px solid var(--cyan);padding:25px}
+    .experience-card h3 {font-size:28px;letter-spacing:-.035em;margin:13px 0 12px}
+    .role {font-weight:600;font-size:16px;line-height:1.4}
+    .location {font-size:13px;color:var(--steel);margin:7px 0 17px}
+    /* About */
+    .about-grid {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+    .bio p+p {margin-top:15px}
+    .about-photos {display:grid;gap:20px}
+    .about-photos figure {background:white;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+    .about-photos img {width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--navy)}
+    .about-photos .skydiving img {aspect-ratio:4/3;object-fit:contain}
+    figcaption {padding:9px 14px;color:var(--steel);font-size:13px}
+    .portrait figcaption {padding:0}
+    .about-details {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:25px}
+    .about-card {background:white;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:5px;padding:20px;min-width:0}
+    .about-card h3 {font-size:18px;margin-bottom:12px}
+    .about-card p {font-size:14px;margin-top:5px}
+    .about-card .entry {margin-top:14px}
+    .about-card .entry:first-of-type {margin-top:0}
+    .about-card strong {font-size:14px;line-height:1.45;display:block}
+    .about-card.leadership {grid-column:1/-1}
+    .personal-list {margin:0;padding-left:17px;color:#526174;font-size:14px}
+    /* Resume and contact */
+    .resume-section {border-top:1px solid var(--line);background:white}
+    .resume-card {border:1px solid var(--line);border-radius:7px;padding:24px;background:var(--paper)}
+    .resume-top {display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .resume-top h3 {font-size:21px;margin:3px 0 5px}
+    .resume-actions {display:flex;gap:10px;flex-wrap:wrap}
+    .resume-card details {margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
+    .resume-card summary {cursor:pointer;font-weight:600;color:var(--dark-cyan);width:fit-content}
+    .pdf-frame {display:block;width:100%;height:660px;border:1px solid var(--line);margin-top:14px;background:white;border-radius:4px}
+    .preview-fallback {font-size:13px;margin-top:9px}
+    .preview-fallback a {color:var(--dark-cyan);text-decoration:underline}
+    .contact {background:var(--navy);color:white}
+    .contact-links {display:flex;gap:14px;flex-wrap:wrap}
+    .contact-item {display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:16px 20px;min-width:260px;max-width:100%;border:1px solid #52687A;border-radius:5px;color:white;overflow-wrap:anywhere}
+    .contact-item:hover {border-color:var(--cyan);color:var(--cyan)}
+    .contact-item span {font-size:12px;color:var(--muted-light)}
+    footer {background:var(--graphite);color:var(--muted-light);padding:27px 0;border-top:1px solid #344452}
+    .footer-row {display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px}
+    .footer-links {display:flex;gap:20px;flex-wrap:wrap}
+    .footer-links a:hover {color:var(--cyan)}
+    /* Responsive layouts */
+    @media(max-width:1050px) {
+      .nav {flex-wrap:wrap;padding:14px 0;gap:12px}
+      nav {gap:16px}
+      .hero-grid {gap:30px}
+      .hero-buttons {grid-template-columns:1fr 1fr 1fr}
+      .hero-buttons .button {font-size:12px}
+      .experience-card,.card-body {padding:19px}
+      .category-heading {font-size:19px}
+      .about-grid {gap:24px}
+    }
+    @media(max-width:760px) {
+      html {scroll-padding-top:20px}
+      header {position:relative}
+      .container {width:calc(100% - 36px)}
+      nav {gap:12px 16px}
+      nav a {font-size:13px}
+      .hero-grid {grid-template-columns:1fr;padding:45px 0 35px;gap:32px}
+      .portrait {max-width:290px}
+      .highlights {grid-template-columns:1fr 1fr;gap:20px;padding:25px 0 30px}
+      .stat {padding:0 0 0 15px}
+      .stat:nth-child(3) {border-left:0;padding-left:0}
+      .section {padding:50px 0}
+      .columns-3,.experience-grid {grid-template-columns:1fr 1fr}
+      .paired-categories,.about-grid {grid-template-columns:1fr}
+      .paired-categories {gap:0}
+      .about-photos {grid-template-columns:1fr 1fr;align-items:start}
+      .about-photos .skydiving img {aspect-ratio:16/10;object-fit:cover;object-position:center 60%}
+      .pdf-frame {height:470px}
+    }
+    @media(max-width:510px) {
+      .hero-buttons {grid-template-columns:1fr}
+      .hero-buttons .button {font-size:14px}
+      .columns-2,.columns-3,.experience-grid,.about-details,.about-photos {grid-template-columns:1fr}
+      .category-heading {font-size:18px}
+      .category-heading:after {display:none}
+      .contact-item {min-width:0;width:100%}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html {scroll-behavior:auto}
+      * {transition:none!important}
+    }
+  </style>
 </head>
-
-
 <body id="top">
-
-    <!-- =====================================================
-         TECHNICAL GRAPHIC DEFINITIONS
-
-         These are decorative placeholder illustrations.
-         They will be replaced with actual project images.
-         ===================================================== -->
-
-    <svg xmlns="http://www.w3.org/2000/svg"
-         style="position:absolute;width:0;height:0;overflow:hidden"
-         aria-hidden="true">
-
-        <defs>
-
-            <!-- Mechanical design graphic -->
-
-            <symbol id="graphic-mechanical"
-                    viewBox="0 0 200 130">
-
-                <g fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.5">
-
-                    <circle cx="72" cy="66" r="40"/>
-                    <circle cx="72" cy="66" r="31"/>
-                    <circle cx="72" cy="66" r="12"/>
-
-                    <circle cx="143" cy="66" r="28"/>
-                    <circle cx="143" cy="66" r="20"/>
-                    <circle cx="143" cy="66" r="8"/>
-
-                    <path d="M10 66 H185 M72 10 V121"
-                          stroke-dasharray="5 5"
-                          opacity=".4"/>
-
-                    <path d="M72 18 V8 H143 V18"/>
-                    <path d="M72 11 H143"/>
-
-                    <path d="M32 66 L72 26 L112 66
-                             L72 106 Z"
-                          opacity=".4"/>
-
-                </g>
-
-            </symbol>
-
-
-            <!-- Robotics graphic -->
-
-            <symbol id="graphic-robotics"
-                    viewBox="0 0 200 130">
-
-                <g fill="none"
-                   stroke="currentColor"
-                   stroke-width="2">
-
-                    <path d="M26 115 H105"/>
-                    <rect x="48" y="94"
-                          width="35" height="21"/>
-
-                    <path d="M65 94 L94 43 L143 57
-                             L165 27"
-                          stroke-width="8"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          opacity=".55"/>
-
-                    <circle cx="65" cy="94" r="8"/>
-                    <circle cx="94" cy="43" r="8"/>
-                    <circle cx="143" cy="57" r="7"/>
-
-                    <path d="M165 27 L183 20
-                             M165 27 L177 40"/>
-
-                    <path d="M65 94 Q130 115 179 40"
-                          stroke-dasharray="4 5"
-                          opacity=".6"/>
-
-                    <path d="M15 108 H37
-                             M15 108 V86"
-                          opacity=".5"/>
-
-                </g>
-
-            </symbol>
-
-
-            <!-- Experimental testing graphic -->
-
-            <symbol id="graphic-testing"
-                    viewBox="0 0 200 130">
-
-                <g fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.5">
-
-                    <rect x="18" y="12"
-                          width="164" height="106"
-                          rx="2"
-                          opacity=".3"/>
-
-                    <rect x="31" y="25"
-                          width="138" height="72"
-                          rx="2"/>
-
-                    <path d="M40 62 H55 L62 44
-                             L74 84 L85 37 L98 80
-                             L110 47 L122 70
-                             L138 57 H160"
-                          stroke-width="2"/>
-
-                    <path d="M40 43 H160
-                             M40 62 H160
-                             M40 81 H160"
-                          opacity=".15"/>
-
-                    <circle cx="52" cy="108" r="3"/>
-                    <circle cx="66" cy="108" r="3"/>
-                    <circle cx="80" cy="108" r="3"/>
-
-                    <path d="M120 108 H164"
-                          opacity=".5"/>
-
-                </g>
-
-            </symbol>
-
-
-            <!-- Simulation graphic -->
-
-            <symbol id="graphic-simulation"
-                    viewBox="0 0 200 130">
-
-                <g fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.3">
-
-                    <path d="M10 18 H190
-                             M10 31 H190
-                             M10 44 Q62 44 90 28
-                             T190 44
-                             M10 57 Q57 57 92 40
-                             T190 57
-                             M10 75 Q60 75 95 84
-                             T190 75
-                             M10 88 Q65 88 100 98
-                             T190 88
-                             M10 101 H190
-                             M10 114 H190"
-                          opacity=".55"/>
-
-                    <path d="M43 66 Q90 31 160 66
-                             Q94 84 43 66 Z"
-                          fill="#1C2B39"
-                          stroke-width="2"/>
-
-                    <path d="M43 66 H160"
-                          stroke-dasharray="4 4"
-                          opacity=".5"/>
-
-                </g>
-
-            </symbol>
-
-        </defs>
-
-    </svg>
-
-
-    <!-- =====================================================
-         NAVIGATION
-         ===================================================== -->
-
-    <header>
-
-        <div class="container navigation">
-
-            <a class="brand" href="index.html">
-
-                <span class="brand-mark">SB.</span>
-
-                <span class="brand-description">
-                    ENGINEERING<br>
-                    PORTFOLIO
-                </span>
-
-            </a>
-
-            <nav class="nav-links"
-                 aria-label="Main navigation">
-
-                <a class="active"
-                   aria-current="page"
-                   href="index.html">
-                    Home
-                </a>
-
-                <a href="projects.html">
-                    Projects
-                </a>
-
-                <a href="professional.html">
-                    Professional
-                </a>
-
-                <a href="#about">
-                    About
-                </a>
-
-                <a href="#resume">
-                    Resume
-                </a>
-
-                <a href="#contact">
-                    Contact
-                </a>
-
-            </nav>
-
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- NAVIGATION -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="SB — Engineering Portfolio"><strong>SB</strong><span>Engineering<br>Portfolio</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="professional.html">Professional Experience</a>
+        <a href="#about">About Me</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <!-- INTRODUCTION AND PROFESSIONAL HIGHLIGHTS -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="technical-label">Georgia Institute of Technology / Mechanical Engineering</div>
+            <h1 id="hero-title">Sam Brewster</h1>
+            <div class="subtitle">Mechanical Design | Robotics | Product Development</div>
+            <p class="intro">Mechanical engineering student at Georgia Tech with a minor in Biology and an interest in robotics and medical device development. Focused on solving engineering challenges through analytical design, hands-on prototyping and experimental validation.</p>
+            <div class="interests">
+              <div class="technical-label">Primary engineering interests</div>
+              <ul class="interest-list"><li>Mechanical design</li><li>Research and development</li><li>New product development</li><li>Robotics and mechatronics</li><li>Medical devices</li><li>Biomechanics, prosthetics and exoskeletons</li></ul>
+            </div>
+            <div class="hero-buttons">
+              <a class="button" href="#projects">Explore Projects <span aria-hidden="true">→</span></a>
+              <a class="button" href="#experience">Professional Experience <span aria-hidden="true">→</span></a>
+              <a class="button" href="#contact">Contact <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <figure class="portrait">
+            <img src="assets/Home-001-Headshot.jpg" alt="Professional headshot of Sam Brewster" fetchpriority="high">
+          </figure>
         </div>
-
-    </header>
-
-
-    <main>
-
-
-        <!-- =================================================
-             HOMEPAGE INTRODUCTION
-             ================================================= -->
-
-        <section class="hero">
-
-            <div class="container">
-
-                <div class="hero-layout">
-
-                    <div>
-
-                        <div class="technical-label">
-                            Georgia Institute of Technology
-                            / Mechanical Engineering
-                        </div>
-
-                        <h1>Sam Brewster</h1>
-
-                        <div class="hero-subtitle">
-
-                            Mechanical Design, Robotics
-                            &amp; Product Development
-
-                        </div>
-
-                        <p class="hero-description">
-
-                            Mechanical engineering student at
-                            Georgia Tech with a minor in Biology
-                            and an interest in robotics and
-                            medical device development.
-
-                            Focused on solving engineering
-                            challenges through analytical design,
-                            hands-on prototyping and
-                            experimental validation.
-
-                        </p>
-
-                        <div class="hero-buttons">
-
-                            <a class="button button-primary"
-                               href="#projects">
-
-                                Explore Projects &rarr;
-
-                            </a>
-
-                            <a class="button button-outline"
-                               href="#experience">
-
-                                Professional Experience
-
-                            </a>
-
-                            <a class="button button-outline"
-                               href="#resume">
-
-                                Resume
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Decorative engineering graphic -->
-
-                    <div class="hero-graphic">
-
-                        <svg viewBox="0 0 400 400"
-                             role="img"
-                             aria-label="Decorative mechanical engineering schematic">
-
-                            <defs>
-
-                                <pattern id="hero-grid"
-                                         width="25"
-                                         height="25"
-                                         patternUnits="userSpaceOnUse">
-
-                                    <path d="M25 0 H0 V25"
-                                          fill="none"
-                                          stroke="#36B8C9"
-                                          stroke-width=".5"
-                                          opacity=".16"/>
-
-                                </pattern>
-
-                            </defs>
-
-                            <rect width="400"
-                                  height="400"
-                                  fill="url(#hero-grid)"/>
-
-                            <g fill="none"
-                               stroke="#36B8C9">
-
-                                <circle cx="200" cy="200"
-                                        r="153"
-                                        opacity=".25"/>
-
-                                <circle cx="200" cy="200"
-                                        r="125"
-                                        opacity=".55"/>
-
-                                <circle cx="200" cy="200"
-                                        r="96"
-                                        stroke-width="2"/>
-
-                                <circle cx="200" cy="200"
-                                        r="64"
-                                        opacity=".8"/>
-
-                                <circle cx="200" cy="200"
-                                        r="30"
-                                        stroke-width="2"/>
-
-                                <path d="M20 200 H380
-                                         M200 20 V380"
-                                      stroke-dasharray="6 7"
-                                      opacity=".4"/>
-
-                                <path d="M47 20 V37
-                                         M353 20 V37
-                                         M47 28 H353"
-                                      opacity=".6"/>
-
-                                <path d="M365 47 H381
-                                         M365 353 H381
-                                         M373 47 V353"
-                                      opacity=".6"/>
-
-                            </g>
-
-                            <g fill="#1C2B39"
-                               stroke="#36B8C9"
-                               stroke-width="1.5">
-
-                                <rect x="184" y="60"
-                                      width="32" height="45"
-                                      rx="3"/>
-
-                                <rect x="184" y="60"
-                                      width="32" height="45"
-                                      rx="3"
-                                      transform="rotate(45 200 200)"/>
-
-                                <rect x="184" y="60"
-                                      width="32" height="45"
-                                      rx="3"
-                                      transform="rotate(90 200 200)"/>
-
-                                <rect x="184" y="60"
-                                      width="32" height="45"
-                                      rx="3"
-                                      transform="rotate(135 200 200)"/>
-
-                                <rect x="184" y="60"
-                                      width="32" height="45"
-                                      rx="3"
-                                      transform="rotate(180 200 200)"/>
-
-                                <rect x="184" y="60"
-                                      width="32" height="45"
-                                      rx="3"
-                                      transform="rotate(225 200 200)"/>
-
-                                <rect x="184" y="60"
-                                      width="32" height="45"
-                                      rx="3"
-                                      transform="rotate(270 200 200)"/>
-
-                                <rect x="184" y="60"
-                                      width="32" height="45"
-                                      rx="3"
-                                      transform="rotate(315 200 200)"/>
-
-                            </g>
-
-                            <circle cx="200" cy="200"
-                                    r="5"
-                                    fill="#36B8C9"/>
-
-                            <g fill="#A5B4C3"
-                               font-size="10"
-                               font-family="monospace">
-
-                                <text x="20" y="390">
-                                    FIG. 01 / CONCEPT SCHEMATIC
-                                </text>
-
-                                <text x="310" y="390">
-                                    REV. 01
-                                </text>
-
-                            </g>
-
-                        </svg>
-
-                        <div class="hero-graphic-caption">
-                            DESIGN / ANALYZE / BUILD / VALIDATE
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Professional statistics -->
-
-                <div class="statistics">
-
-                    <div class="statistic">
-
-                        <div class="statistic-value">
-                            3.86
-                        </div>
-
-                        <div class="statistic-label">
-                            GPA
-                        </div>
-
-                    </div>
-
-                    <div class="statistic">
-
-                        <div class="statistic-value">
-                            03
-                        </div>
-
-                        <div class="statistic-label">
-                            Medical Device Internships
-                        </div>
-
-                    </div>
-
-                    <div class="statistic">
-
-                        <div class="statistic-value">
-                            2027
-                        </div>
-
-                        <div class="statistic-label">
-                            Expected Graduation
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             ENGINEERING PROJECTS
-
-             Project cards are automatically generated
-             from the project list at the bottom of the file.
-             ================================================= -->
-
-        <section id="projects" class="page-section">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <div class="technical-label">
-                        01 / Engineering Portfolio
-                    </div>
-
-                    <h2>Engineering Projects</h2>
-
-                    <p>
-
-                        A collection of engineering projects
-                        demonstrating mechanical design,
-                        robotics, experimental research,
-                        prototyping and engineering analysis.
-
-                        Select a project to explore its
-                        technical development in greater detail.
-
-                    </p>
-
-                </div>
-
-                <div id="project-directory"></div>
-
-                <div class="section-button">
-
-                    <a class="button button-light"
-                       href="projects.html">
-
-                        View Complete Project Portfolio &rarr;
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             PROFESSIONAL EXPERIENCE
-             ================================================= -->
-
-        <section id="experience"
-                 class="page-section experience-section">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <div class="technical-label">
-                        02 / Industry Experience
-                    </div>
-
-                    <h2>Professional Experience</h2>
-
-                    <p>
-
-                        Engineering experience across medical
-                        device research and development,
-                        product qualification, manufacturing,
-                        quality and regulatory affairs.
-
-                    </p>
-
-                </div>
-
-                <div class="experience-grid">
-
-
-                    <!-- Teleflex -->
-
-                    <a class="experience-card"
-                       href="professional.html#teleflex">
-
-                        <div class="technical-label">
-                            May – August 2026
-                        </div>
-
-                        <div class="company-name">
-                            Teleflex
-                        </div>
-
-                        <div class="company-position">
-
-                            R&amp;D Sustaining
-                            Engineering Intern
-
-                        </div>
-
-                        <div class="company-location">
-                            Maple Grove, Minnesota
-                        </div>
-
-                        <p>
-
-                            Component qualification testing,
-                            mechanical reliability
-                            investigations, tolerance analysis,
-                            supplier coordination and
-                            manufacturing improvements.
-
-                        </p>
-
-                        <div class="project-tags">
-
-                            <span class="tag">R&amp;D</span>
-
-                            <span class="tag">
-                                Qualification
-                            </span>
-
-                            <span class="tag">
-                                Medical Devices
-                            </span>
-
-                        </div>
-
-                        <div class="project-link">
-                            View Experience
-                        </div>
-
-                    </a>
-
-
-                    <!-- Olympus -->
-
-                    <a class="experience-card"
-                       href="professional.html#olympus">
-
-                        <div class="technical-label">
-                            May – August 2025
-                        </div>
-
-                        <div class="company-name">
-                            Olympus
-                        </div>
-
-                        <div class="company-position">
-
-                            International Regulatory
-                            Affairs Intern
-
-                        </div>
-
-                        <div class="company-location">
-                            Westborough, Massachusetts
-                        </div>
-
-                        <p>
-
-                            Regulatory workflow automation,
-                            Excel/VBA development, engineering
-                            change control and controlled
-                            product documentation.
-
-                        </p>
-
-                        <div class="project-tags">
-
-                            <span class="tag">VBA</span>
-
-                            <span class="tag">Agile PLM</span>
-
-                            <span class="tag">
-                                Regulatory Affairs
-                            </span>
-
-                        </div>
-
-                        <div class="project-link">
-                            View Experience
-                        </div>
-
-                    </a>
-
-
-                    <!-- Hologic -->
-
-                    <a class="experience-card"
-                       href="professional.html#hologic">
-
-                        <div class="technical-label">
-                            May – August 2023
-                        </div>
-
-                        <div class="company-name">
-                            Hologic
-                        </div>
-
-                        <div class="company-position">
-
-                            R&amp;D Mechanical
-                            Engineering Intern
-
-                        </div>
-
-                        <div class="company-location">
-                            Marlborough, Massachusetts
-                        </div>
-
-                        <p>
-
-                            Mechanical fixture design,
-                            diagnostic equipment testing,
-                            system troubleshooting and
-                            competitive product analysis.
-
-                        </p>
-
-                        <div class="project-tags">
-
-                            <span class="tag">CAD</span>
-
-                            <span class="tag">Testing</span>
-
-                            <span class="tag">
-                                Mechanical Design
-                            </span>
-
-                        </div>
-
-                        <div class="project-link">
-                            View Experience
-                        </div>
-
-                    </a>
-
-                </div>
-
-                <div class="section-button">
-
-                    <a class="button button-light"
-                       href="professional.html">
-
-                        View Complete Professional Experience
-                        &rarr;
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             ABOUT ME
-             ================================================= -->
-
-        <section id="about" class="page-section">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <div class="technical-label">
-                        03 / Background
-                    </div>
-
-                    <h2>About Me</h2>
-
-                </div>
-
-                <div class="about-grid">
-
-                    <div class="about-text">
-
-                        <p>
-
-                            I am pursuing a Bachelor of Science
-                            in Mechanical Engineering with a
-                            minor in Biology at the Georgia
-                            Institute of Technology.
-
-                        </p>
-
-                        <p>
-
-                            My primary engineering interests
-                            include mechanical design, research
-                            and development, product development,
-                            robotics and biomechanics.
-
-                        </p>
-
-                        <p>
-
-                            I am particularly interested in
-                            technologies that combine mechanical
-                            systems with human anatomy and
-                            physiology, including surgical
-                            robotics, prosthetics and
-                            exoskeletons.
-
-                        </p>
-
-                        <p>
-
-                            Through academic engineering projects
-                            and three medical device internships,
-                            I have developed experience in
-                            mechanical design, experimental
-                            testing, engineering analysis and
-                            cross-functional problem solving.
-
-                        </p>
-
-                        <!-- Additional biography, headshot,
-                             leadership and personal interests
-                             will be added later. -->
-
-                    </div>
-
-
-                    <div class="education-card">
-
-                        <div class="technical-label">
-                            Education
-                        </div>
-
-                        <h3>
-
-                            Georgia Institute
-                            of Technology
-
-                        </h3>
-
-                        <p>
-                            Bachelor of Science in
-                            Mechanical Engineering
-                        </p>
-
-                        <p>
-                            Minor in Biology
-                        </p>
-
-                        <div class="education-details">
-
-                            <p>
-                                <strong>GPA:</strong> 3.86
-                            </p>
-
-                            <p>
-                                <strong>
-                                    Expected Graduation:
-                                </strong>
-                                May 2027
-                            </p>
-
-                            <p>
-                                <strong>
-                                    Faculty Honors:
-                                </strong>
-                                3x
-                            </p>
-
-                            <p>
-                                <strong>
-                                    Dean's List:
-                                </strong>
-                                2x
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             TECHNICAL CAPABILITIES
-             ================================================= -->
-
-        <section class="page-section skills-section">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <div class="technical-label">
-                        04 / Technical Capabilities
-                    </div>
-
-                    <h2>Engineering Toolkit</h2>
-
-                </div>
-
-                <div class="skills-grid">
-
-                    <article class="skill-card">
-
-                        <div class="technical-label">01 / CAD</div>
-
-                        <h3>Mechanical Design</h3>
-
-                        <p>
-                            SolidWorks, Onshape, AutoCAD,
-                            Fusion 360, GD&amp;T, machine design,
-                            tolerance analysis and DFM.
-                        </p>
-
-                    </article>
-
-                    <article class="skill-card">
-
-                        <div class="technical-label">
-                            02 / Analysis
-                        </div>
-
-                        <h3>Engineering Analysis</h3>
-
-                        <p>
-                            MATLAB, stress and fatigue analysis,
-                            computational fluid dynamics,
-                            OpenFOAM and numerical modeling.
-                        </p>
-
-                    </article>
-
-                    <article class="skill-card">
-
-                        <div class="technical-label">
-                            03 / Robotics
-                        </div>
-
-                        <h3>Robotics &amp; Mechatronics</h3>
-
-                        <p>
-                            ROS, kinematics, motion planning,
-                            sensor integration, autonomous
-                            navigation and motion control.
-                        </p>
-
-                    </article>
-
-                    <article class="skill-card">
-
-                        <div class="technical-label">
-                            04 / Testing
-                        </div>
-
-                        <h3>Experimental R&amp;D</h3>
-
-                        <p>
-                            Experimental design, qualification
-                            testing, data analysis, measurement
-                            uncertainty and root cause analysis.
-                        </p>
-
-                    </article>
-
-                    <article class="skill-card">
-
-                        <div class="technical-label">
-                            05 / Fabrication
-                        </div>
-
-                        <h3>Manufacturing &amp; Prototyping</h3>
-
-                        <p>
-                            CNC machining, 3D printing,
-                            soldering, laser cutting,
-                            waterjet cutting and assembly.
-                        </p>
-
-                    </article>
-
-                    <article class="skill-card">
-
-                        <div class="technical-label">
-                            06 / Medical Technology
-                        </div>
-
-                        <h3>Medical Device Engineering</h3>
-
-                        <p>
-                            Component qualification, sustaining
-                            engineering, supplier engineering,
-                            change control and regulatory
-                            compliance.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             RESUME AND CONTACT
-             ================================================= -->
-
-        <section class="page-section contact-section">
-
-            <div class="container contact-grid">
-
-                <div id="resume">
-
-                    <div class="technical-label">
-                        05 / Resume
-                    </div>
-
-                    <h2>Professional Resume</h2>
-
-                    <p>
-
-                        Academic background, engineering
-                        experience, technical projects
-                        and professional qualifications.
-
-                    </p>
-
-                    <!-- Replace this paragraph with a download
-                         button after uploading a public resume. -->
-
-                    <p>
-                        Downloadable resume coming soon.
-                    </p>
-
-                    <!-- Future resume button:
-
-                    <a class="button button-primary"
-                       href="assets/resume.pdf"
-                       target="_blank"
-                       rel="noopener">
-
-                        View Resume (PDF)
-
-                    </a>
-
-                    -->
-
-                </div>
-
-
-                <div id="contact">
-
-                    <div class="technical-label">
-                        06 / Contact
-                    </div>
-
-                    <h2>Let's Connect</h2>
-
-                    <p>
-
-                        Interested in full-time opportunities
-                        in mechanical design, robotics,
-                        research and development, and
-                        product development following
-                        graduation in May 2027.
-
-                    </p>
-
-                    <div class="contact-buttons">
-
-                        <a class="button button-primary"
-                           href="https://www.linkedin.com/in/sdbrewster23/"
-                           target="_blank"
-                           rel="noopener">
-
-                            LinkedIn &rarr;
-
-                        </a>
-
-                        <a class="button button-outline"
-                           href="https://github.com/sdbrewster23"
-                           target="_blank"
-                           rel="noopener">
-
-                            GitHub &rarr;
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- =====================================================
-         FOOTER
-         ===================================================== -->
-
-    <footer>
-
-        <div class="container footer-content">
-
-            <div>
-                &copy; 2026 Sam Brewster |
-                Engineering Portfolio
-            </div>
-
-            <div class="footer-links">
-
-                <a href="index.html">Home</a>
-
-                <a href="projects.html">Projects</a>
-
-                <a href="professional.html">Professional</a>
-
-                <a href="#top">Back to Top &uarr;</a>
-
-            </div>
-
+        <div class="highlights" aria-label="Professional highlights">
+          <div class="stat school"><strong>Georgia Institute of Technology</strong><span>B.S. Mechanical Engineering<br>Minor in Biology</span></div>
+          <div class="stat"><strong>3.86</strong><span>GPA</span></div>
+          <div class="stat"><strong>May 2027</strong><span>Expected graduation</span></div>
+          <div class="stat"><strong>03</strong><span>Medical device internships</span></div>
         </div>
-
-    </footer>
-
-
-    <!-- =====================================================
-         PROJECT DATABASE
-
-         Edit this section to change the project cards.
-
-         Each project contains:
-
-         title:
-             Name displayed on the homepage.
-
-         anchor:
-             Section ID on projects.html.
-
-         course:
-             Course number or organization.
-
-         description:
-             Short homepage description.
-
-         tags:
-             Relevant engineering skills.
-
-         image:
-             Path to the actual project image.
-             Leave blank to display the technical placeholder.
-
-         ===================================================== -->
-
-    <script>
-
-        const projectCategories = [
-
-            // ==============================================
-            // MECHANICAL DESIGN & PRODUCT DEVELOPMENT
-            // ==============================================
-
-            {
-                number: "01",
-                title: "Mechanical Design & Product Development",
-                graphic: "mechanical",
-
-                projects: [
-
-                    {
-                        title: "Autonomous Competition Robot",
-                        anchor: "competition-robot",
-                        course: "ME 2110",
-
-                        description:
-                            "Requirements-driven design, fabrication and integration of an autonomous competition robot under strict performance and budget constraints.",
-
-                        tags: [
-                            "SolidWorks",
-                            "Prototyping",
-                            "Product Development"
-                        ],
-
-                        image: ""
-                    },
-
-                    {
-                        title: "Fan Assembly & Drivetrain Design",
-                        anchor: "fan-drivetrain",
-                        course: "ME 3180",
-
-                        description:
-                            "Mechanical design and analytical verification of structural components, shafts, bearings and a spur gear drivetrain.",
-
-                        tags: [
-                            "Machine Design",
-                            "Fatigue Analysis",
-                            "MATLAB"
-                        ],
-
-                        image: ""
-                    },
-
-                    {
-                        title: "Robotic Arm CAD Assembly",
-                        anchor: "robotic-arm-cad",
-                        course: "ME 1670",
-
-                        description:
-                            "Mechanical component modeling, assembly development and engineering drawing documentation in SolidWorks. Detailed case study in preparation.",
-
-                        tags: [
-                            "SolidWorks",
-                            "CAD",
-                            "Assembly Design"
-                        ],
-
-                        image: ""
-                    },
-
-                    {
-                        title: "Antimony Assembly",
-                        anchor: "antimony",
-                        course: "ME 1670",
-
-                        description:
-                            "Component and assembly modeling with supporting engineering drawings. Detailed project documentation in preparation.",
-
-                        tags: [
-                            "SolidWorks",
-                            "CAD",
-                            "Assembly Modeling"
-                        ],
-
-                        image: ""
-                    }
-
-                ]
-            },
-
-
-            // ==============================================
-            // ROBOTICS & MECHATRONICS
-            // ==============================================
-
-            {
-                number: "02",
-                title: "Robotics & Mechatronics",
-                graphic: "robotics",
-
-                projects: [
-
-                    {
-                        title: "Robotic Manipulation & Motion Planning",
-                        anchor: "robotic-manipulation",
-                        course: "ME 4451",
-
-                        description:
-                            "Robot kinematics, homogeneous transformations, Jacobian analysis and manipulator trajectory generation.",
-
-                        tags: [
-                            "Kinematics",
-                            "MATLAB",
-                            "Motion Planning"
-                        ],
-
-                        image: ""
-                    },
-
-                    {
-                        title: "Autonomous Mobile Robot Navigation",
-                        anchor: "mobile-robotics",
-                        course: "ME 4451",
-
-                        description:
-                            "ROS-based autonomous navigation integrating odometry, IMU measurements, LiDAR, waypoint control and obstacle avoidance.",
-
-                        tags: [
-                            "ROS",
-                            "LiDAR",
-                            "Autonomous Systems"
-                        ],
-
-                        image: ""
-                    },
-
-                    {
-                        title: "FIRST Robotics",
-                        anchor: "first-robotics",
-                        course: "Extracurricular",
-
-                        description:
-                            "Competition robotics experience and collaborative engineering. Additional project documentation in preparation.",
-
-                        tags: [
-                            "Robotics",
-                            "Team Engineering"
-                        ],
-
-                        image: ""
-                    }
-
-                ]
-            },
-
-
-            // ==============================================
-            // EXPERIMENTAL R&D & VALIDATION
-            // ==============================================
-
-            {
-                number: "03",
-                title: "Experimental R&D & Engineering Validation",
-                graphic: "testing",
-
-                projects: [
-
-                    {
-                        title: "Tensile Testing System Qualification",
-                        anchor: "tensile-testing",
-                        course: "ME 3057",
-
-                        description:
-                            "Experimental evaluation of force and displacement measurement systems against specified uncertainty requirements.",
-
-                        tags: [
-                            "Instrumentation",
-                            "Validation",
-                            "Uncertainty"
-                        ],
-
-                        image: ""
-                    },
-
-                    {
-                        title: "Wing Spar Vibration Mitigation",
-                        anchor: "wing-spar",
-                        course: "ME 3057",
-
-                        description:
-                            "Experimental vibration characterization and tuned mass absorber evaluation for reducing structural vibration.",
-
-                        tags: [
-                            "Vibrations",
-                            "Testing",
-                            "Data Analysis"
-                        ],
-
-                        image: ""
-                    },
-
-                    {
-                        title: "Suspension System Optimization",
-                        anchor: "suspension",
-                        course: "ME 3057",
-
-                        description:
-                            "Experimental comparison of mass-damper configurations to evaluate and reduce displacement transmissibility.",
-
-                        tags: [
-                            "Dynamics",
-                            "Regression",
-                            "Optimization"
-                        ],
-
-                        image: ""
-                    },
-
-                    {
-                        title: "Elevated-Temperature Material Characterization",
-                        anchor: "material-testing",
-                        course: "ME 3057",
-
-                        description:
-                            "Development of a proposed material characterization test program, including instrumentation, uncertainty and budget analysis.",
-
-                        tags: [
-                            "Experimental Design",
-                            "Instrumentation",
-                            "Test Planning"
-                        ],
-
-                        image: ""
-                    },
-
-                    {
-                        title: "SONAR System Performance Validation",
-                        anchor: "sonar",
-                        course: "ME 3057",
-
-                        description:
-                            "Experimental evaluation of ultrasonic distance measurement accuracy, operating range and system limitations.",
-
-                        tags: [
-                            "Sensors",
-                            "Calibration",
-                            "Validation"
-                        ],
-
-                        image: ""
-                    },
-
-                    {
-                        title: "Signal Conditioning Circuit Validation",
-                        anchor: "signal-conditioning",
-                        course: "ME 3057",
-
-                        description:
-                            "Characterization of signal amplification, circuit gain, linearity and measurement uncertainty.",
-
-                        tags: [
-                            "Electronics",
-                            "Instrumentation",
-                            "Testing"
-                        ],
-
-                        image: ""
-                    }
-
-                ]
-            },
-
-
-            // ==============================================
-            // SIMULATION & ENGINEERING ANALYSIS
-            // ==============================================
-
-            {
-                number: "04",
-                title: "Simulation & Engineering Analysis",
-                graphic: "simulation",
-
-                projects: [
-
-                    {
-                        title: "Airfoil Computational Fluid Dynamics",
-                        anchor: "airfoil-cfd",
-                        course: "ME 3340",
-
-                        description:
-                            "OpenFOAM simulation of E387 airfoil performance, including mesh refinement and comparison against experimental data.",
-
-                        tags: [
-                            "OpenFOAM",
-                            "ParaView",
-                            "CFD"
-                        ],
-
-                        image: ""
-                    },
-
-                    {
-                        title: "Dynamic System Modeling & Feedback Control",
-                        anchor: "system-dynamics",
-                        course: "ME 3017",
-
-                        description:
-                            "Mathematical modeling and simulation of dynamic systems, system response and feedback control.",
-
-                        tags: [
-                            "MATLAB",
-                            "Dynamics",
-                            "Control Systems"
-                        ],
-
-                        image: ""
-                    },
-
-                    {
-                        title: "Finite Difference Thermal Modeling",
-                        anchor: "thermal-modeling",
-                        course: "ME 3345",
-
-                        description:
-                            "Numerical heat transfer modeling of an electronic component, including evaluation of energy balance and model limitations.",
-
-                        tags: [
-                            "Heat Transfer",
-                            "Numerical Methods",
-                            "Simulation"
-                        ],
-
-                        image: ""
-                    }
-
-                ]
-            }
-
-        ];
-
-
-        /* =================================================
-           AUTOMATIC PROJECT CARD GENERATION
-
-           This creates the HTML project cards using the
-           project database above.
-
-           Normally, you do not need to edit this section.
-           ================================================= */
-
-        const projectDirectory =
-            document.getElementById("project-directory");
-
-
-        // Escape text before inserting it into HTML.
-
-        function escapeHTML(value) {
-
-            return String(value).replace(
-                /[&<>"']/g,
-                character => ({
-                    "&": "&amp;",
-                    "<": "&lt;",
-                    ">": "&gt;",
-                    '"': "&quot;",
-                    "'": "&#39;"
-                })[character]
-            );
-
-        }
-
-
-        // Create each engineering category.
-
-        projectCategories.forEach(category => {
-
-            const categorySection =
-                document.createElement("div");
-
-            categorySection.className =
-                "project-category";
-
-
-            // Generate the cards within this category.
-
-            const cards = category.projects.map(project => {
-
-                const media = project.image
-
-                    ? `
-                        <img
-                            src="${escapeHTML(project.image)}"
-                            alt="${escapeHTML(project.title)}"
-                            loading="lazy">
-                      `
-
-                    : `
-                        <svg class="project-diagram"
-                             aria-hidden="true">
-
-                            <use href="#graphic-${category.graphic}">
-                            </use>
-
-                        </svg>
-
-                        <span class="media-caption">
-                            CONCEPT GRAPHIC
-                        </span>
-                      `;
-
-
-                const tags = project.tags.map(tag =>
-
-                    `<span class="tag">
-                        ${escapeHTML(tag)}
-                     </span>`
-
-                ).join("");
-
-
-                return `
-
-                    <a class="project-card"
-                       href="projects.html#${encodeURIComponent(project.anchor)}">
-
-                        <div class="project-media">
-
-                            ${media}
-
-                        </div>
-
-                        <div class="project-body">
-
-                            <div class="technical-label">
-
-                                ${escapeHTML(project.course)}
-
-                            </div>
-
-                            <h3>
-
-                                ${escapeHTML(project.title)}
-
-                            </h3>
-
-                            <p>
-
-                                ${escapeHTML(project.description)}
-
-                            </p>
-
-                            <div class="project-tags">
-
-                                ${tags}
-
-                            </div>
-
-                            <div class="project-link">
-
-                                View Project
-
-                            </div>
-
-                        </div>
-
-                    </a>
-
-                `;
-
-            }).join("");
-
-
-            // Add the category heading and its cards.
-
-            categorySection.innerHTML = `
-
-                <div class="category-heading">
-
-                    <span class="category-number">
-
-                        ${escapeHTML(category.number)} /
-
-                    </span>
-
-                    <h3>
-
-                        ${escapeHTML(category.title)}
-
-                    </h3>
-
-                    <div class="category-line"></div>
-
-                </div>
-
-                <div class="project-grid">
-
-                    ${cards}
-
-                </div>
-
-            `;
-
-
-            projectDirectory.appendChild(categorySection);
-
-        });
-
-    </script>
-
+      </div>
+    </section>
+    <!-- ENGINEERING PROJECTS: seven homepage cards -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="technical-label">01 / Engineering Portfolio</div>
+          <h2>Engineering Projects</h2>
+          <p>A collection of engineering projects demonstrating mechanical design, robotics, experimental research, prototyping and engineering analysis. Select a project to explore its technical development in greater detail.</p>
+        </div>
+    <div class="category">
+      <h3 class="category-heading"><span class="technical-label">01 /</span> Mechanical Design &amp; Product Development</h3>
+      <div class="project-grid columns-2">
+        <a class="project-card" href="projects.html#competition-robot">
+          <div class="project-media"><img class="" src="assets/Home-002-ME2110-Robot.png" alt="Autonomous Competition Robot" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="technical-label">ME 2110</span>
+            <h4>Autonomous Competition Robot</h4>
+            <p>Requirements-driven design, fabrication and integration of an autonomous competition robot under strict performance and budget constraints.</p>
+            <div class="tags"><span class="tag">SolidWorks</span><span class="tag">Prototyping</span><span class="tag">Iterative Design</span></div>
+            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="project-card" href="projects.html#fan-drivetrain">
+          <div class="project-media"><img class="" src="assets/Home-003-Fan.svg" alt="Fan Assembly &amp; Drivetrain Design" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="technical-label">ME 3180</span>
+            <h4>Fan Assembly &amp; Drivetrain Design</h4>
+            <p>Mechanical design and analytical verification of structural components, shafts, bearings, and a spur gear drivetrain.</p>
+            <div class="tags"><span class="tag">Machine Design</span><span class="tag">Fatigue Analysis</span><span class="tag">MATLAB</span></div>
+            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="category">
+      <h3 class="category-heading"><span class="technical-label">02 /</span> Robotics &amp; Mechatronics</h3>
+      <div class="project-grid columns-3">
+        <a class="project-card" href="projects.html#robotic-manipulation">
+          <div class="project-media"><img class="" src="assets/Home-004-Parallel-Robot.png" alt="Robotic Manipulation &amp; Motion Planning" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="technical-label">ME 4451</span>
+            <h4>Robotic Manipulation &amp; Motion Planning</h4>
+            <p>Kinematic modeling and trajectory generation for serial and parallel robotic manipulators.</p>
+            <div class="tags"><span class="tag">Kinematics</span><span class="tag">MATLAB</span><span class="tag">Motion Planning</span></div>
+            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="project-card" href="projects.html#mobile-robotics">
+          <div class="project-media"><img class="" src="assets/Home-005-Turtlebot.png" alt="Autonomous Mobile Robot Navigation" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="technical-label">ME 4451</span>
+            <h4>Autonomous Mobile Robot Navigation</h4>
+            <p>ROS-based autonomous navigation integrating odometry, IMU measurements, LiDAR, waypoint control, and obstacle avoidance.</p>
+            <div class="tags"><span class="tag">ROS</span><span class="tag">Lidar</span><span class="tag">Autonomous Systems</span></div>
+            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="project-card" href="projects.html#first-robotics">
+          <div class="project-media"><img class="" src="assets/Home-006-FIRST.png" alt="FIRST Robotics" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="technical-label">Extracurricular</span>
+            <h4>FIRST Robotics</h4>
+            <p>Led competitive robot design, fabrication and system integration, serving as Team Captain, CAD Lead, and Mechanical Lead.</p>
+            <div class="tags"><span class="tag">Mechanical Design</span><span class="tag">Team Leadership</span><span class="tag">System Integration</span></div>
+            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+        <!-- Two one-project categories share a row on desktop. -->
+        <div class="paired-categories">
+    <div class="category">
+      <h3 class="category-heading"><span class="technical-label">03 /</span> Experimental R&amp;D &amp; Validation</h3>
+      <div class="project-grid columns-1">
+        <a class="project-card" href="projects.html#experimental-methods">
+          <div class="project-media"><img class="" src="assets/Home-009-ExperimentalMethods.png" alt="Experimental Methods" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="technical-label">ME 3057</span>
+            <h4>Experimental Methods</h4>
+            <p>Requirements-driven experimental design, instrumentation, and system characterization to evaluate mechanical performance, quantify uncertainty, and validate engineering solutions.</p>
+            <div class="tags"><span class="tag">Experimental Design</span><span class="tag">Uncertainty Analysis</span><span class="tag">Verification &amp; Validation</span></div>
+            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="category">
+      <h3 class="category-heading"><span class="technical-label">04 /</span> Simulation &amp; Engineering Analysis</h3>
+      <div class="project-grid columns-1">
+        <a class="project-card" href="projects.html#airfoil-cfd">
+          <div class="project-media"><img class="" src="assets/Home-010-Airfoil.png" alt="Airfoil Computational Fluid Dynamics" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="technical-label">ME 3340</span>
+            <h4>Airfoil Computational Fluid Dynamics</h4>
+            <p>Computational analysis of airfoil performance, including flow characterization, mesh refinement, and validation against experimental data.</p>
+            <div class="tags"><span class="tag">OpenFOAM</span><span class="tag">ParaView</span><span class="tag">CFD</span></div>
+            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+        </div>
+      </div>
+    </section>
+    <!-- PROFESSIONAL EXPERIENCE -->
+    <section id="experience" class="section experience">
+      <div class="container">
+        <div class="section-heading">
+          <div class="technical-label">02 / Industry Experience</div>
+          <h2>Professional Experience</h2>
+          <p>Engineering experience across medical device research and development, product qualification, manufacturing, quality and regulatory affairs.</p>
+        </div>
+        <div class="experience-grid">
+        <a class="experience-card" href="professional.html#teleflex">
+          <span class="technical-label">May–August 2026</span>
+          <h3>Teleflex</h3>
+          <div class="role">R&amp;D Sustaining Engineering Intern</div>
+          <div class="location">Maple Grove, MN</div>
+          <p>Component qualification testing, mechanical reliability investigations, tolerance analysis, and regulatory audit support.</p>
+          <div class="tags"><span class="tag">Qualification Testing</span><span class="tag">Root Cause Analysis</span><span class="tag">Tolerance Analysis</span></div>
+          <span class="card-link">View Experience <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="experience-card" href="professional.html#olympus">
+          <span class="technical-label">May–August 2025</span>
+          <h3>Olympus Corporation</h3>
+          <div class="role">International Regulatory Affairs Intern</div>
+          <div class="location">Westborough, MA</div>
+          <p>Regulatory workflow automation, Excel/VBA development, KCE record remediation, and controlled document change management.</p>
+          <div class="tags"><span class="tag">VBA</span><span class="tag">Agile PLM</span><span class="tag">Change Control</span></div>
+          <span class="card-link">View Experience <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="experience-card" href="professional.html#hologic">
+          <span class="technical-label">May–August 2023</span>
+          <h3>Hologic</h3>
+          <div class="role">R&amp;D Mechanical Engineering Intern</div>
+          <div class="location">Marlborough, MA</div>
+          <p>Mechanical fixture design, diagnostic equipment testing, system troubleshooting, and competitive product analysis.</p>
+          <div class="tags"><span class="tag">Mechanical Design</span><span class="tag">System Troubleshooting</span><span class="tag">Product Testing</span></div>
+          <span class="card-link">View Experience <span aria-hidden="true">→</span></span>
+        </a>
+        </div>
+      </div>
+    </section>
+    <!-- ABOUT ME -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="technical-label">03 / Background</div>
+          <h2>About Me</h2>
+        </div>
+        <div class="about-grid">
+          <div>
+            <div class="bio">
+              <p>I am pursuing a B.S. in Mechanical Engineering at the Georgia Institute of Technology with a minor in Biology, focusing on human biomechanics.</p>
+              <p>My engineering interests lie at the intersection of mechanical design, robotics, and human physiology. I am particularly interested in developing technologies that improve human capabilities and quality of life, including surgical robotics, prosthetics, and exoskeletons.</p>
+              <p>Through academic engineering projects and three medical device internships, I have developed experience across the engineering development process, from concept generation and analytical design to fabrication, experimental testing, and validation.</p>
+              <p>My long-term goal is to contribute to the research and development of innovative mechanical and robotic systems while continuing my education in robotics.</p>
+            </div>
+            <div class="about-details">
+              <article class="about-card">
+                <h3>Education</h3>
+                <strong>Georgia Institute of Technology</strong>
+                <p>B.S. Mechanical Engineering<br>Minor in Biology</p>
+                <p>Dean’s List (2x) | Faculty Honors (3x)</p>
+              </article>
+              <article class="about-card">
+                <h3>Personal Interests</h3>
+                <ul class="personal-list"><li>Skydiving – USPA A License</li><li>Freediving</li><li>Fitness</li><li>Travel</li></ul>
+              </article>
+              <article class="about-card leadership">
+                <h3>Leadership &amp; Extracurricular Activities</h3>
+                <div class="entry"><strong>Tau Kappa Epsilon — House Manager</strong><p>Management of a seven-figure residential property</p></div>
+                <div class="entry"><strong>FIRST Robotics — Team Captain, CAD Lead, Mechanical Lead</strong><p>Competitive robotics, mechanical design, and team leadership</p></div>
+              </article>
+            </div>
+          </div>
+          <div class="about-photos">
+            <figure><img class="" src="assets/Home-008-TechTower.png" alt="Georgia Tech campus and Tech Tower" loading="lazy" decoding="async"><figcaption>Georgia Tech Campus</figcaption></figure>
+            <figure class="skydiving"><img class="" src="assets/Home-007-Skydiving.jpg" alt="Sam Brewster after skydiving" loading="lazy" decoding="async"><figcaption>Skydiving — USPA A License</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- RESUME -->
+    <section id="resume" class="section resume-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="technical-label">04 / Resume</div>
+          <h2>Resume</h2>
+        </div>
+        <div class="resume-card">
+          <div class="resume-top">
+            <div><h3>General Engineering Resume</h3><p>December 2026 · PDF</p></div>
+            <div class="resume-actions">
+              <a class="button" href="assets/Samuel-Brewster-Resume-Dec2026.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+              <a class="button" href="assets/Samuel-Brewster-Resume-Dec2026.pdf" download>Download Resume ↓</a>
+            </div>
+          </div>
+          <details>
+            <summary>Preview Resume</summary>
+            <iframe class="pdf-frame" src="assets/Samuel-Brewster-Resume-Dec2026.pdf" title="General engineering resume PDF preview" loading="lazy"></iframe>
+            <p class="preview-fallback">If the embedded preview is unavailable on your device, <a href="assets/Samuel-Brewster-Resume-Dec2026.pdf" target="_blank" rel="noopener">open the PDF directly</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="technical-label">05 / Contact</div>
+          <h2>Contact</h2>
+        </div>
+        <div class="contact-links">
+          <a class="contact-item" href="mailto:sdbrewster23@gmail.com"><span>Professional Email</span><strong>sdbrewster23@gmail.com ↗</strong></a>
+          <a class="contact-item" href="https://www.linkedin.com/in/sdbrewster23" target="_blank" rel="noopener"><span>LinkedIn</span><strong>www.linkedin.com/in/sdbrewster23 ↗</strong></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 Sam Brewster · Engineering Portfolio</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="professional.html">Professional</a>
+        <a href="#top">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
 </body>
-
 </html>
