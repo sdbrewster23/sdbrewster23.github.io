@@ -98,7 +98,7 @@
     .about-photos {display:grid;gap:20px}
     .about-photos figure {background:white;border:1px solid var(--line);border-radius:7px;overflow:hidden}
     .about-photos img {width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--navy)}
-    .about-photos .skydiving img {aspect-ratio:4/3;object-fit:contain}
+    .about-photos .skydiving img {object-position:center 60%}
     figcaption {padding:9px 14px;color:var(--steel);font-size:13px}
     .portrait figcaption {padding:0}
     .about-details {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:25px}
@@ -397,15 +397,21 @@
               </article>
             </div>
           </div>
-          <div class="about-photo-card">
-              <img src="assets/Home-008-TechTower.png" alt="Georgia Tech Campus">
-              <div class="about-photo-caption">Georgia Tech Campus</div>
-          </div>
-          
-          <div class="about-photo-card">
-              <img src="assets/Home-007-Skydiving.jpg" alt="Skydiving — USPA A License" class="skydiving-photo">
-              <div class="about-photo-caption">Skydiving — USPA A License</div>
-          </div>
+        <div class="about-photos">
+            <figure>
+                <img src="assets/Home-008-TechTower.png"
+                     alt="Georgia Tech Campus"
+                     loading="lazy">
+                <figcaption>Georgia Tech Campus</figcaption>
+            </figure>
+        
+            <figure class="skydiving">
+                <img src="assets/Home-007-Skydiving.jpg"
+                     alt="Skydiving — USPA A License"
+                     loading="lazy">
+                <figcaption>Skydiving — USPA A License</figcaption>
+            </figure>
+        </div>
         </div>
       </div>
     </section>
