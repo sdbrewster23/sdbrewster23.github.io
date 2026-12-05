@@ -1,36 +1,402 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Engineering Projects | Sam Brewster</title>
-    <style>
-        body {
-            background: #101820;
-            color: #FFFFFF;
-            font-family: "Segoe UI", Arial, sans-serif;
-            max-width: 1000px;
-            margin: 60px auto;
-            padding: 24px;
-        }
-
-        a {
-            color: #36B8C9;
-        }
-
-        p {
-            color: #A5B4C3;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Engineering Projects — Sam Brewster, mechanical engineering portfolio.">
+  <title>Engineering Projects | Sam Brewster</title>
+  <style>
+:root{--navy:#051E39;--gold:#B39051;--dark-gold:#765A2C;--light-gold:#DEBD88;--paper:#FAF9F5;--white:#fff;--line:#E2DCCF;--muted:#526174;--muted-light:#CBD4DF;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.65 "Segoe UI",Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}img{display:block;max-width:100%}h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3,h4{line-height:1.2}p,li{color:var(--muted)}[hidden]{display:none!important}.container{width:min(1200px,calc(100% - 64px));margin:auto}.technical-label{font:600 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dark-gold)}.skip{position:absolute;top:-100px;left:12px;background:white;padding:12px;z-index:300}.skip:focus{top:12px}
+/* Navigation — same structure as index.html */
+header{position:sticky;top:0;z-index:100;background:var(--navy);color:white;border-bottom:1px solid #52627A}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}.brand{display:flex;align-items:center;gap:12px;white-space:nowrap}.brand strong{color:var(--gold);font-size:29px;letter-spacing:-.06em}.brand span{font:600 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted-light)}nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center}nav a{font-size:14px;color:#D2DBE3}nav a:hover,nav a[aria-current]{color:var(--light-gold)}
+/* Page introduction and directory */
+.hero{background-color:var(--navy);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:40px 40px;color:white;padding:62px 0 48px}.hero .technical-label{color:var(--light-gold)}.hero h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.045em;margin:12px 0 16px}.hero p{font-size:17px;color:var(--muted-light);max-width:840px}.directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:25px}.directory.four{grid-template-columns:repeat(4,minmax(0,1fr))}.button{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--dark-gold);color:var(--dark-gold);border-radius:5px;padding:12px 16px;font-size:14px;font-weight:600;transition:background .18s,color .18s}.hero .button,.closing .button{border-color:var(--gold);color:var(--light-gold)}.button:hover{background:var(--dark-gold);color:white}.hero .button:hover,.closing .button:hover{background:var(--gold);color:var(--navy)}
+/* Project groups and expandable case studies */
+.section{padding:45px 0 12px}.section:last-of-type{padding-bottom:55px}.group-title{display:flex;align-items:center;gap:12px;font-size:clamp(22px,3vw,30px);letter-spacing:-.025em;margin-bottom:18px}.group-title:after{content:"";height:1px;background:var(--line);flex:1}.group-intro{margin:-7px 0 18px;max-width:850px;font-size:15px}.case{background:white;border:1px solid var(--line);border-radius:7px;margin-bottom:15px;overflow:hidden;scroll-margin-top:12px}.case summary{list-style:none;cursor:pointer;padding:20px 25px;display:flex;align-items:center;justify-content:space-between;gap:20px}.case summary::-webkit-details-marker{display:none}.case summary:hover{background:#F9F6EE}.case summary h3{font-size:24px;letter-spacing:-.025em;margin-top:4px}.case .toggle{font-size:24px;color:var(--dark-gold);font-weight:400;flex:none}.case .toggle:before{content:"+"}.case[open] .toggle:before{content:"−"}.case[open] summary{border-bottom:1px solid var(--line)}.case-content{padding:24px 25px 27px}.overview{margin-bottom:22px}.overview h4,.detail-text h4{font-size:15px;margin-bottom:7px}.overview p{font-size:15px;max-width:1020px}.detail-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:28px;align-items:start}.detail-layout.no-media{grid-template-columns:1fr}.detail-text{min-width:0}.detail-text h4:not(:first-child){margin-top:17px}.detail-text p,.detail-text li{font-size:15px}.detail-text ul{padding-left:19px;margin:5px 0 0}.detail-text li+li{margin-top:5px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0 22px}.tag{background:#F2EBDC;color:var(--navy);font:12px/1.5 var(--mono);padding:5px 10px;border-radius:20px}.detail-heading{border-top:1px solid var(--line);padding-top:16px;font-size:18px;margin-bottom:12px}.result{border-left:3px solid var(--gold);padding:10px 13px;background:#F9F6EE;margin-top:15px}.result h4{color:var(--dark-gold);margin:0 0 5px!important}.result p{color:var(--navy)}
+/* Right-hand galleries; images open in a new tab. Missing files are skipped. */
+.gallery{min-width:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#F5F3ED}.gallery-stage{position:relative;background:#F5F3ED;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}.gallery-stage a{width:100%;height:100%;display:flex;align-items:center;justify-content:center}.gallery-stage img{width:100%;height:100%;object-fit:contain}.gallery-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:#687486;font:12px/1.5 var(--mono);letter-spacing:.04em}.gallery-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-top:1px solid var(--line);background:white}.gallery-nav button{border:1px solid var(--line);border-radius:4px;background:white;color:var(--navy);padding:3px 12px;cursor:pointer;font-weight:600}.gallery-nav button:hover{background:var(--navy);color:white}.gallery-caption{font-size:12px;color:var(--muted);text-align:center;flex:1}.gallery-caption small{display:block;font:11px/1.5 var(--mono);color:var(--dark-gold)}
+/* Internship sections */
+.company-section{padding:52px 0;border-bottom:1px solid var(--line)}.company-section.alternate{background:#F3EFE4}.company-header{display:flex;align-items:center;gap:28px;justify-content:space-between;margin-bottom:20px}.company-info{flex:1;min-width:0}.company-info h2{font-size:clamp(33px,5vw,47px);letter-spacing:-.035em;margin:8px 0 10px}.role{font-size:20px;font-weight:600;margin-bottom:8px}.company-info p{font-size:15px;max-width:850px}.company-logo{width:205px;height:105px;background:white;border:1px solid var(--line);border-radius:7px;display:grid;place-items:center;padding:16px;flex:none}.company-logo img{width:100%;height:100%;object-fit:contain;min-height:0}.company-skills{margin:0 0 22px}.company-skills .tags{margin-bottom:0}.contribution{background:white;border:1px solid var(--line);border-radius:7px;padding:23px 25px;margin-top:15px}.contribution h3{font-size:23px;letter-spacing:-.025em;margin:6px 0 15px}.contribution .detail-text h4{font-size:14px}.contribution .detail-text h4:not(:first-child){margin-top:13px}.contribution .detail-text p{font-size:15px}.phase-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0}.phase{border-top:3px solid var(--gold);background:var(--navy);border-radius:4px;padding:9px 3px;text-align:center;color:white}.phase strong{display:block;font:600 11px/1.4 var(--mono);color:var(--light-gold)}.phase span{display:block;font-size:11px;font-weight:600;overflow-wrap:anywhere}.phase small{display:block;font-size:10px;color:var(--muted-light)}
+/* Footer */
+.closing{background:var(--navy);padding:35px 0;color:white}.closing h2{font-size:25px;margin-bottom:15px}.closing-links{display:flex;gap:12px;flex-wrap:wrap}footer{background:var(--navy);color:var(--muted-light);padding:27px 0;border-top:1px solid #52627A}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px}.footer-links{display:flex;gap:20px;flex-wrap:wrap}.footer-links a:hover{color:var(--light-gold)}
+@media(max-width:1050px){.nav{flex-wrap:wrap;padding:14px 0;gap:12px}nav{gap:16px}.directory.four{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-layout{gap:20px}.company-logo{width:180px}}
+@media(max-width:760px){html{scroll-padding-top:20px}header{position:relative}.container{width:calc(100% - 36px)}nav{gap:12px 16px}nav a{font-size:13px}.hero{padding:43px 0 35px}.section,.company-section{padding:35px 0 10px}.company-section{padding-bottom:35px}.detail-layout{grid-template-columns:1fr}.company-header{flex-wrap:wrap;gap:15px}.company-info{flex-basis:100%}.case summary,.case-content,.contribution{padding:18px}.case summary h3,.contribution h3{font-size:21px}.gallery-stage{aspect-ratio:16/10}.directory{grid-template-columns:1fr}.closing-links .button{flex:1;min-width:150px}}
+@media(max-width:510px){.directory.four{grid-template-columns:1fr}.phase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.group-title:after{display:none}.closing-links .button{width:100%;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
-<body>
-
-    <a href="index.html">← Back to Home</a>
-
-    <h1>Engineering Projects</h1>
-
-    <p>Detailed engineering project portfolio under development.</p>
-
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="container nav">
+    <a class="brand" href="index.html" aria-label="SB — Engineering Portfolio"><strong>SB</strong><span>Engineering<br>Portfolio</span></a>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="professional.html">Professional Experience</a>
+        <a href="index.html#about">About Me</a>
+        <a href="index.html#resume">Resume</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+  </div></header>
+  <main id="main">
+<section class="hero"><div class="container"><div class="technical-label">01 / Engineering Portfolio</div><h1>Engineering Projects</h1><p>Selected engineering work in mechanical design, robotics, experimental validation and computational analysis. Select a project to explore its objectives, challenges and results.</p><div class="directory four"><a class="button" href="#discipline-design">Mechanical Design &amp; Product Development <span aria-hidden="true">↓</span></a><a class="button" href="#discipline-robotics">Robotics &amp; Mechatronics <span aria-hidden="true">↓</span></a><a class="button" href="#discipline-experimental">Experimental R&amp;D &amp; Validation <span aria-hidden="true">↓</span></a><a class="button" href="#discipline-analysis">Simulation &amp; Engineering Analysis <span aria-hidden="true">↓</span></a></div></div></section>
+  <section class="section" id="discipline-design"><div class="container"><h2 class="group-title">Mechanical Design &amp; Product Development</h2>
+      <!-- Autonomous Competition Robot -->
+      <details class="case" id="competition-robot" open>
+        <summary><div><div class="technical-label">ME 2110 · Team project</div><h3>Autonomous Competition Robot</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Designed and fabricated an autonomous competition robot for a task-based arena. As project manager and CAD lead, I contributed to requirements definition, concept selection, mechanical design and system integration.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">SolidWorks</span><span class="tag">Requirements Engineering</span><span class="tag">Prototyping</span><span class="tag">Mechatronics</span><span class="tag">Team Leadership</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Translate competition rules into measurable engineering requirements.</li><li>Develop and compare concepts using a House of Quality, functional decomposition and morphological charts.</li><li>Fabricate and integrate mechanisms within the project budget and time constraints.</li></ul>
+              <h4>Challenges</h4><p>Multiple mechanisms had to fit within a constrained envelope and operate together reliably. Concept evaluation and iterative prototyping helped balance task performance, manufacturability and cost.</p>
+              <div class="result"><h4>Results</h4><p>Delivered a fabricated, integrated competition robot and documented the design process.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-01.png&quot;, &quot;Final robot \u2014 deployed configuration&quot;], [&quot;assets/Proj-02.png&quot;, &quot;CAD or subsystem design&quot;], [&quot;assets/Proj-03.png&quot;, &quot;Prototype and competition testing&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+      <!-- Fan Assembly &amp; Drivetrain Design -->
+      <details class="case" id="fan-drivetrain">
+        <summary><div><div class="technical-label">ME 3180</div><h3>Fan Assembly &amp; Drivetrain Design</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Designed structural supports, pins, shafts, bearings and a spur gear drivetrain for a large fan assembly across three machine design assignments.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">Machine Design</span><span class="tag">Stress Analysis</span><span class="tag">Fatigue Analysis</span><span class="tag">AGMA</span><span class="tag">MATLAB</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Evaluate structural loads and select a suitable support and pin configuration.</li><li>Size the shaft and bearings for combined loads, fatigue and service life.</li><li>Design a spur gear pair and verify tooth bending and contact criteria.</li></ul>
+              <h4>Challenges</h4><p>Combined loading, stress concentrations and deflection constraints required iterative sizing. MATLAB calculations enabled consistent evaluation of candidate designs.</p>
+              <div class="result"><h4>Results</h4><p>Completed analytical designs and engineering drawings for the support, shaft and gear drive; evaluated the designs against the specified stress, fatigue and bearing-life requirements.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-04.png&quot;, &quot;Fan assembly and support layout&quot;], [&quot;assets/Proj-05.png&quot;, &quot;Shaft drawing and loading&quot;], [&quot;assets/Proj-06.png&quot;, &quot;Spur gear drivetrain&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+      <!-- Robotic Arm CAD Assembly -->
+      <details class="case" id="robotic-arm-cad">
+        <summary><div><div class="technical-label">ME 1670</div><h3>Robotic Arm CAD Assembly</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Modeled a mechanical robotic arm assembly in SolidWorks, focusing on component geometry, mechanical joints and assembly relationships.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">SolidWorks</span><span class="tag">Part Modeling</span><span class="tag">Assembly Modeling</span><span class="tag">Engineering Drawings</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Model components and assemble the mechanism.</li><li>Apply appropriate mates and produce engineering views.</li></ul>
+              <h4>Challenges</h4><p>Maintaining coherent part interfaces and assembly relationships required careful dimensioning and constraint selection.</p>
+              <div class="result"><h4>Results</h4><p>Completed a CAD assembly and supporting drawings.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-07.png&quot;, &quot;Robotic arm assembly render&quot;], [&quot;assets/Proj-08.png&quot;, &quot;Exploded view or drawing&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+      <!-- Antimony Assembly -->
+      <details class="case" id="antimony">
+        <summary><div><div class="technical-label">ME 1670</div><h3>Antimony Assembly</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Developed component and assembly models in SolidWorks for a small design project involving part modeling and additive manufacturing.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">SolidWorks</span><span class="tag">CAD Assembly</span><span class="tag">Engineering Drawings</span><span class="tag">Additive Manufacturing</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Develop component geometry and assembly relationships.</li><li>Prepare models and drawings for fabrication.</li></ul>
+              <h4>Challenges</h4><p>Fit and assembly constraints required consideration of part geometry and the manufacturing method.</p>
+              <div class="result"><h4>Results</h4><p>Completed the CAD assembly and design documentation.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-09.png&quot;, &quot;Assembly render&quot;], [&quot;assets/Proj-10.png&quot;, &quot;Printed components or prototype&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+  </div></section>
+  <section class="section" id="discipline-robotics"><div class="container"><h2 class="group-title">Robotics &amp; Mechatronics</h2>
+      <!-- Robotic Manipulation &amp; Motion Planning -->
+      <details class="case" id="robotic-manipulation">
+        <summary><div><div class="technical-label">ME 4451</div><h3>Robotic Manipulation &amp; Motion Planning</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Developed MATLAB models for serial and parallel robotic manipulators, applying kinematics and trajectory generation to end-effector motion.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">MATLAB</span><span class="tag">Forward Kinematics</span><span class="tag">Inverse Kinematics</span><span class="tag">Jacobians</span><span class="tag">Motion Planning</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Model manipulator geometry using homogeneous transformations and kinematic equations.</li><li>Generate joint-space and end-effector trajectories for linear and circular motions.</li></ul>
+              <h4>Challenges</h4><p>Consistent coordinate frames, inverse kinematic solutions and feasible joint configurations are essential for meaningful trajectory generation.</p>
+              <div class="result"><h4>Results</h4><p>Implemented kinematic calculations and trajectory simulations for serial and 3RRR parallel mechanisms.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-11.png&quot;, &quot;3RRR parallel robot geometry&quot;], [&quot;assets/Proj-12.png&quot;, &quot;Serial manipulator trajectory&quot;], [&quot;assets/Proj-13.png&quot;, &quot;MATLAB motion simulation&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+      <!-- Autonomous Mobile Robot Navigation -->
+      <details class="case" id="mobile-robotics">
+        <summary><div><div class="technical-label">ME 4451</div><h3>Autonomous Mobile Robot Navigation</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Programmed a TurtleBot3 using MATLAB and ROS to perform sensor-based motion control, waypoint navigation, obstacle avoidance and environmental mapping.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">ROS</span><span class="tag">MATLAB</span><span class="tag">LiDAR</span><span class="tag">Odometry</span><span class="tag">Feedback Control</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Integrate wheel encoder, IMU and LiDAR data.</li><li>Implement pose estimation, waypoint control and obstacle avoidance.</li><li>Build an environmental map from sensor measurements.</li></ul>
+              <h4>Challenges</h4><p>Sensor uncertainty, odometry drift and obstacle geometry complicated reliable movement in a physical environment. Navigation required iterative tuning and testing.</p>
+              <div class="result"><h4>Results</h4><p>Implemented and tested mobile robot control routines and mapping functions on TurtleBot3 hardware.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-14.png&quot;, &quot;TurtleBot3 hardware&quot;], [&quot;assets/Proj-15.png&quot;, &quot;Waypoint or obstacle-avoidance demonstration&quot;], [&quot;assets/Proj-16.png&quot;, &quot;Global cylinder map&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+      <!-- FIRST Robotics -->
+      <details class="case" id="first-robotics">
+        <summary><div><div class="technical-label">Extracurricular · Team project</div><h3>FIRST Robotics</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Contributed to competitive robot design, fabrication and integration while serving as Team Captain, CAD Lead and Mechanical Lead.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">Mechanical Design</span><span class="tag">CAD</span><span class="tag">Fabrication</span><span class="tag">System Integration</span><span class="tag">Team Leadership</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Translate competition tasks into mechanical subsystem requirements.</li><li>Coordinate design, fabrication and integration within competition timelines.</li></ul>
+              <h4>Challenges</h4><p>Rapid iteration and limited build time required balancing performance, reliability and manufacturability while coordinating team responsibilities.</p>
+              <div class="result"><h4>Results</h4><p>Supported the development and integration of competition robots and gained experience leading a multidisciplinary engineering team.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-17.png&quot;, &quot;Competition robot&quot;], [&quot;assets/Proj-18.png&quot;, &quot;Mechanical subsystem&quot;], [&quot;assets/Proj-19.png&quot;, &quot;Team or competition photograph&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+  </div></section>
+  <section class="section" id="experimental-methods"><div class="container"><div id="discipline-experimental"></div><h2 class="group-title">Experimental R&amp;D &amp; Validation</h2><p class="group-intro">ME 3057 — Six experimental engineering studies in instrumentation, uncertainty analysis, system characterization and validation.</p>
+      <!-- Tensile Testing System Qualification -->
+      <details class="case" id="tensile-testing">
+        <summary><div><div class="technical-label">ME 3057</div><h3>Tensile Testing System Qualification</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Evaluated a tensile testing rig to determine whether calibrated force and displacement measurements satisfied specified uncertainty requirements.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">Instrumentation</span><span class="tag">Calibration</span><span class="tag">Tensile Testing</span><span class="tag">Uncertainty Analysis</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Calibrate force and displacement transducers.</li><li>Test specimens with different load and displacement ranges.</li><li>Compare measurement uncertainty with the 10% requirement.</li></ul>
+              <h4>Challenges</h4><p>Rig deformation and insufficient measurement magnitude limited the accuracy of some specimen tests.</p>
+              <div class="result"><h4>Results</h4><p>Identified a restricted operating range and recommended against using the rig for forces below 22.3 kN or displacements below 14.8 mm without improvements.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-20.png&quot;, &quot;Tensile test rig&quot;], [&quot;assets/Proj-21.png&quot;, &quot;Calibration curves&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+      <!-- Wing Spar Vibration Mitigation -->
+      <details class="case" id="wing-spar">
+        <summary><div><div class="technical-label">ME 3057</div><h3>Wing Spar Vibration Mitigation</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Characterized free and forced vibration of a wing spar and evaluated a tuned mass absorber to reduce resonant response.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">Vibration Analysis</span><span class="tag">Experimental Testing</span><span class="tag">Frequency Response</span><span class="tag">MATLAB</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Determine the natural frequency and resonant response.</li><li>Evaluate and tune an absorber configuration.</li></ul>
+              <h4>Challenges</h4><p>Absorber effectiveness depends on tuning and excitation frequency; performance needed to be assessed over a frequency range rather than at a single point.</p>
+              <div class="result"><h4>Results</h4><p>Measured a natural frequency near 36.8 Hz. The final report identified at least 30 dB of vibration reduction over the 1,800–4,040 rpm recommended operating range with a mass absorber.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-22.png&quot;, &quot;Experimental wing spar and absorber&quot;], [&quot;assets/Proj-23.png&quot;, &quot;Frequency response plot&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+      <!-- Suspension System Optimization -->
+      <details class="case" id="suspension">
+        <summary><div><div class="technical-label">ME 3057</div><h3>Suspension System Optimization</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Investigated mass-spring-damper configurations to characterize suspension transmissibility and compare vibration isolation performance.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">System Dynamics</span><span class="tag">Experimental Design</span><span class="tag">Regression</span><span class="tag">Uncertainty Analysis</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Measure displacement transmissibility across test configurations.</li><li>Fit response models and compare candidate suspension settings.</li></ul>
+              <h4>Challenges</h4><p>Configuration-dependent dynamics and measurement uncertainty required consistent testing and regression-based comparison.</p>
+              <div class="result"><h4>Results</h4><p>Used experimental response data to compare suspension configurations and support selection of a preferred configuration.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-24.png&quot;, &quot;Suspension test setup&quot;], [&quot;assets/Proj-25.png&quot;, &quot;Configuration comparison plot&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+      <!-- Elevated-Temperature Material Characterization -->
+      <details class="case" id="material-testing">
+        <summary><div><div class="technical-label">ME 3057 · Experimental design proposal</div><h3>Elevated-Temperature Material Characterization</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Developed a proposed test program to characterize the tensile strength of an alloy across an elevated-temperature range.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">Experimental Design</span><span class="tag">Sensor Selection</span><span class="tag">Data Acquisition</span><span class="tag">Uncertainty Analysis</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Design a 121-test characterization plan across 20–500 °C.</li><li>Select instrumentation, signal conditioning and data acquisition hardware.</li><li>Estimate measurement uncertainty and evaluate equipment cost.</li></ul>
+              <h4>Challenges</h4><p>The expected force range and high-temperature environment required balancing instrumentation accuracy, hardware compatibility and budget.</p>
+              <div class="result"><h4>Results</h4><p>Delivered a proposed test plan and instrumentation design with predicted uncertainty and cost analysis. The program was designed, not physically executed.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-26.png&quot;, &quot;Proposed apparatus or test matrix&quot;], [&quot;assets/Proj-27.png&quot;, &quot;Instrumentation and uncertainty analysis&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+      <!-- SONAR System Performance Validation -->
+      <details class="case" id="sonar">
+        <summary><div><div class="technical-label">ME 3057</div><h3>SONAR System Performance Validation</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Assessed an acoustic distance measurement system against specified accuracy and operating-range requirements.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">Sensor Calibration</span><span class="tag">Signal Processing</span><span class="tag">Data Analysis</span><span class="tag">Validation</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Measure distance over the 0.5–1.0 m range.</li><li>Identify systematic bias and assess measurement uncertainty.</li></ul>
+              <h4>Challenges</h4><p>A geometric offset and residual signal error degraded accuracy, especially at the upper end of the operating range.</p>
+              <div class="result"><h4>Results</h4><p>After bias correction, the system met ±1 cm tolerance over 0.5–0.8 m but did not satisfy the full requested range. Recommended redesign or a restricted operating range.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-28.png&quot;, &quot;SONAR test setup&quot;], [&quot;assets/Proj-29.png&quot;, &quot;Measured distance and error plot&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+      <!-- Signal Conditioning Circuit Validation -->
+      <details class="case" id="signal-conditioning">
+        <summary><div><div class="technical-label">ME 3057</div><h3>Signal Conditioning Circuit Validation</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Evaluated a signal conditioning circuit at two amplifier gain settings using amplitude linearity and frequency-response tests.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">Analog Circuits</span><span class="tag">Signal Conditioning</span><span class="tag">Frequency Response</span><span class="tag">Uncertainty Analysis</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Assess 5× and 20× gain configurations.</li><li>Evaluate linearity, bandwidth and compliance with the input requirements.</li></ul>
+              <h4>Challenges</h4><p>The higher gain configuration saturated outside a narrow input range despite adequate bandwidth.</p>
+              <div class="result"><h4>Results</h4><p>The 5× configuration showed acceptable linearity, while 20× failed the full amplitude requirement. Both configurations had a measured cutoff near 1.12 kHz; recommended against deployment in the existing form.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-30.png&quot;, &quot;Signal conditioning circuit&quot;], [&quot;assets/Proj-31.png&quot;, &quot;Gain and frequency response plots&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+  </div></section>
+  <section class="section" id="discipline-analysis"><div class="container"><h2 class="group-title">Simulation &amp; Engineering Analysis</h2>
+      <!-- Airfoil Computational Fluid Dynamics -->
+      <details class="case" id="airfoil-cfd">
+        <summary><div><div class="technical-label">ME 3340</div><h3>Airfoil Computational Fluid Dynamics</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Modeled flow around an E387 airfoil in OpenFOAM and analyzed aerodynamic behavior using ParaView.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">OpenFOAM</span><span class="tag">ParaView</span><span class="tag">CFD</span><span class="tag">Mesh Refinement</span><span class="tag">Aerodynamics</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Generate the computational domain, mesh and boundary conditions.</li><li>Analyze pressure, velocity and angle-of-attack effects.</li><li>Compare lift and drag predictions with experimental reference data.</li></ul>
+              <h4>Challenges</h4><p>Mesh resolution and numerical assumptions affected prediction accuracy; mesh refinement was used to assess sensitivity and improve agreement.</p>
+              <div class="result"><h4>Results</h4><p>Refined the computational mesh to approximately 76,800 cells. For the refined-mesh comparison, lift and drag relative errors were approximately 6% and 1.3%, respectively.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-32.png&quot;, &quot;Computational mesh&quot;], [&quot;assets/Proj-33.png&quot;, &quot;Pressure and velocity contours&quot;], [&quot;assets/Proj-34.png&quot;, &quot;Lift and drag comparison&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+      <!-- Dynamic System Modeling &amp; Feedback Control -->
+      <details class="case" id="system-dynamics">
+        <summary><div><div class="technical-label">ME 3017 · Additional coursework</div><h3>Dynamic System Modeling &amp; Feedback Control</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Modeled a rotor-driven pivoting mechanical system and analyzed its dynamic response and proportional feedback control in MATLAB.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">System Dynamics</span><span class="tag">Transfer Functions</span><span class="tag">MATLAB</span><span class="tag">Feedback Control</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Derive governing equations and transfer functions.</li><li>Estimate system parameters and evaluate transient response.</li><li>Investigate proportional feedback and model assumptions.</li></ul>
+              <h4>Challenges</h4><p>The small-angle approximation became invalid at larger deflections; controller performance needed to be evaluated against this limitation.</p>
+              <div class="result"><h4>Results</h4><p>Completed computational response and controller analysis, identified model limitations and proposed moving the rotor closer to the pivot. No physical validation was documented.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-35.png&quot;, &quot;System model&quot;], [&quot;assets/Proj-36.png&quot;, &quot;Simulated step response&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+      <!-- Finite Difference Thermal Modeling -->
+      <details class="case" id="thermal-modeling">
+        <summary><div><div class="technical-label">ME 3345 · Additional coursework</div><h3>Finite Difference Thermal Modeling</h3></div><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="case-content">
+          <div class="overview"><h4>Project Overview</h4><p>Developed a finite-difference model of heat transfer in a VLSI chip and surrounding substrate to estimate temperature and heat flux distributions.</p></div>
+          <div class="detail-layout">
+            <div class="detail-text"><h4>Skills Developed</h4><div class="tags"><span class="tag">Heat Transfer</span><span class="tag">Finite Difference Methods</span><span class="tag">MATLAB</span><span class="tag">Numerical Modeling</span></div><h3 class="detail-heading">Project Details</h3>
+              <h4>Objectives</h4><ul><li>Discretize the thermal domain and implement boundary conditions.</li><li>Calculate temperature distribution and heat flux.</li><li>Check energy conservation.</li></ul>
+              <h4>Challenges</h4><p>The calculated heat removal did not balance the generated heat, indicating a substantial numerical inconsistency.</p>
+              <div class="result"><h4>Results</h4><p>The temperature and flux patterns were qualitatively plausible, but the energy balance discrepancy was approximately 86%. The model was not quantitatively verified; mesh and interface calculations require refinement.</p></div>
+            </div>
+            <figure class="gallery" data-images="[[&quot;assets/Proj-37.png&quot;, &quot;Thermal domain and nodal mesh&quot;], [&quot;assets/Proj-38.png&quot;, &quot;Temperature and heat-flux results&quot;]]" data-optional="false">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+          </div>
+        </div>
+      </details>
+  </div></section>
+  <section class="closing"><div class="container"><h2>Explore More</h2><div class="closing-links"><a class="button" href="professional.html">Professional Experience <span>→</span></a><a class="button" href="index.html#resume">Resume <span>→</span></a><a class="button" href="index.html#contact">Contact <span>→</span></a></div></div></section>
+  </main>
+  <footer><div class="container footer-row"><span>© 2026 Sam Brewster · Engineering Portfolio</span><div class="footer-links"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="professional.html">Professional</a><a href="#top">Back to Top ↑</a></div></div></footer>
+  <script>
+// Gallery files are configured in each figure's data-images attribute.
+// Unavailable images are skipped; use only approved images in a public repository.
+document.querySelectorAll('.gallery').forEach(gallery => {
+  const items = JSON.parse(gallery.dataset.images);
+  const stage = gallery.querySelector('.gallery-stage');
+  const link = stage.querySelector('a');
+  const image = link.querySelector('img');
+  const placeholder = stage.querySelector('.gallery-placeholder');
+  const controls = gallery.querySelector('.gallery-nav');
+  const caption = gallery.querySelector('.gallery-caption');
+  const previous = controls.querySelector('[data-prev]');
+  const next = controls.querySelector('[data-next]');
+  let available = [], current = 0, started = false;
+  function show() {
+    const item = available[current];
+    if (!item) return;
+    image.src = item[0]; image.alt = item[1]; link.href = item[0];
+    link.hidden = false; placeholder.hidden = true; controls.hidden = false;
+    caption.textContent = item[1];
+    const count = document.createElement('small');
+    count.textContent = `${current+1} / ${available.length}`;
+    caption.appendChild(count);
+    previous.hidden = next.hidden = available.length < 2;
+  }
+  previous.addEventListener('click', () => { current = (current - 1 + available.length) % available.length; show(); });
+  next.addEventListener('click', () => { current = (current + 1) % available.length; show(); });
+  async function load() {
+    if (started) return; started = true;
+    const checked = await Promise.all(items.map(item => new Promise(resolve => {
+      const probe = new Image(); probe.onload = () => resolve(item); probe.onerror = () => resolve(null); probe.src = item[0];
+    })));
+    available = checked.filter(Boolean);
+    if (available.length) show();
+    else if (gallery.dataset.optional === 'true') {
+      gallery.hidden = true; gallery.closest('.detail-layout').classList.add('no-media');
+    }
+  }
+  const details = gallery.closest('details');
+  if (details && !details.open) details.addEventListener('toggle', () => { if (details.open) load(); });
+  else load();
+});
+// Expand the exact case study linked from the homepage or directory.
+function openLinkedProject() {
+  if (!location.hash) return;
+  let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  if (!target) return;
+  if (target.matches('details')) target.open = true;
+  requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+}
+window.addEventListener('hashchange', openLinkedProject);
+window.addEventListener('load', openLinkedProject);
+// Also expand when the same anchor is clicked again.
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+  if (a.hash === location.hash) openLinkedProject();
+}));
+</script>
 </body>
 </html>
