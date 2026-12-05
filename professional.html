@@ -1,1877 +1,213 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <meta name="description" content="Sam Brewster — Professional engineering experience in medical device R&D, mechanical design, qualification testing and regulatory affairs.">
-
+  <meta name="description" content="Professional Experience — Sam Brewster, mechanical engineering portfolio.">
   <title>Professional Experience | Sam Brewster</title>
-
   <style>
-
-    /* ========================================
-       GLOBAL DESIGN
-    ======================================== */
-
-    :root {
-      --graphite: #101820;
-      --navy: #1C2B39;
-      --paper: #F4F6F8;
-      --steel: #64748B;
-      --cyan: #36B8C9;
-      --dark-cyan: #206E79;
-      --white: #FFFFFF;
-      --line: #DCE2E8;
-      --muted-light: #B5C2CE;
-      --mono: Consolas, "Courier New", monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 110px;
-    }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--graphite);
-      font: 16px/1.65 "Segoe UI", Arial, sans-serif;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:focus-visible {
-      outline: 3px solid var(--cyan);
-      outline-offset: 4px;
-    }
-
-    h1, h2, h3, h4, p, figure {
-      margin: 0;
-    }
-
-    h1, h2, h3, h4 {
-      line-height: 1.2;
-    }
-
-    p, li {
-      color: #526174;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    .container {
-      width: min(1200px, calc(100% - 64px));
-      margin: auto;
-    }
-
-    .technical-label {
-      font: 600 12px/1.5 var(--mono);
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      color: var(--dark-cyan);
-    }
-
-    /* ========================================
-       NAVIGATION
-    ======================================== */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--graphite);
-      color: white;
-      border-bottom: 1px solid #344452;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      min-height: 76px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      white-space: nowrap;
-    }
-
-    .brand strong {
-      color: var(--cyan);
-      font-size: 29px;
-      letter-spacing: -.06em;
-    }
-
-    .brand span {
-      font: 600 11px/1.4 var(--mono);
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      color: var(--muted-light);
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-      align-items: center;
-    }
-
-    nav a {
-      font-size: 14px;
-      color: #D2DBE3;
-    }
-
-    nav a:hover,
-    nav a[aria-current] {
-      color: var(--cyan);
-    }
-
-    /* ========================================
-       PAGE INTRODUCTION
-    ======================================== */
-
-    .hero {
-      background-color: var(--graphite);
-      background-image:
-        linear-gradient(
-          rgba(255,255,255,.025) 1px,
-          transparent 1px
-        ),
-        linear-gradient(
-          90deg,
-          rgba(255,255,255,.025) 1px,
-          transparent 1px
-        );
-      background-size: 40px 40px;
-      color: white;
-      padding: 65px 0 55px;
-    }
-
-    .hero .technical-label {
-      color: var(--cyan);
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 6vw, 65px);
-      letter-spacing: -.045em;
-      margin: 14px 0 20px;
-    }
-
-    .hero p {
-      color: var(--muted-light);
-      max-width: 850px;
-      font-size: 17px;
-    }
-
-    .company-directory {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      max-width: 850px;
-      margin-top: 30px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      padding: 13px 20px;
-      border: 1px solid var(--dark-cyan);
-      border-radius: 5px;
-      color: var(--dark-cyan);
-      font-size: 14px;
-      font-weight: 600;
-      transition: background .18s, color .18s,
-                  transform .18s;
-    }
-
-    .hero .button {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    .button:hover {
-      background: var(--dark-cyan);
-      color: white;
-      transform: translateY(-2px);
-    }
-
-    .hero .button:hover {
-      background: var(--cyan);
-      color: var(--graphite);
-    }
-
-    /* ========================================
-       COMPANY SECTIONS
-    ======================================== */
-
-    .company-section {
-      padding: 60px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .company-section.alternate {
-      background: #E9EEF2;
-    }
-
-    .company-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 35px;
-      margin-bottom: 26px;
-    }
-
-    .company-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .company-info h2 {
-      font-size: clamp(34px, 5vw, 48px);
-      letter-spacing: -.035em;
-      margin: 8px 0 12px;
-    }
-
-    .position {
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 7px;
-    }
-
-    .company-description {
-      max-width: 750px;
-      margin-top: 14px;
-      font-size: 15px;
-    }
-
-    .company-logo {
-      width: 220px;
-      height: 110px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-    }
-
-    .company-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    /* ========================================
-       ACCOMPLISHMENTS & TECHNICAL SKILLS
-    ======================================== */
-
-    .overview-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 20px;
-      margin-bottom: 35px;
-    }
-
-    .overview-card {
-      background: white;
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--cyan);
-      border-radius: 6px;
-      padding: 23px;
-    }
-
-    .overview-card h3 {
-      font-size: 19px;
-      margin-bottom: 13px;
-    }
-
-    .accomplishments {
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    .accomplishments li {
-      font-size: 15px;
-      margin-bottom: 7px;
-    }
-
-    .accomplishments li:last-child {
-      margin-bottom: 0;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .tag {
-      background: #EAF0F4;
-      color: #435365;
-      font: 12px/1.5 var(--mono);
-      padding: 5px 9px;
-      border-radius: 3px;
-    }
-
-    /* ========================================
-       TECHNICAL CONTRIBUTION CARDS
-    ======================================== */
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 20px;
-      font-size: 24px;
-      letter-spacing: -.02em;
-    }
-
-    .section-heading::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: var(--line);
-    }
-
-    .contribution-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .contribution-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      overflow: hidden;
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-    }
-
-    .contribution-card.full-width {
-      grid-column: 1 / -1;
-    }
-
-    .contribution-body {
-      padding: 25px;
-      flex: 1;
-    }
-
-    .contribution-card h3 {
-      font-size: 23px;
-      letter-spacing: -.025em;
-      margin: 8px 0 16px;
-    }
-
-    .contribution-card h4 {
-      font-size: 15px;
-      margin: 18px 0 7px;
-    }
-
-    .contribution-card p {
-      font-size: 15px;
-    }
-
-    .contribution-card ul {
-      margin: 8px 0 0;
-      padding-left: 18px;
-    }
-
-    .contribution-card li {
-      font-size: 15px;
-      margin-bottom: 8px;
-    }
-
-    .contribution-card li:last-child {
-      margin-bottom: 0;
-    }
-
-    .outcome {
-      margin-top: 20px;
-      padding: 14px 16px;
-      background: #EAF3F5;
-      border-left: 3px solid var(--dark-cyan);
-      border-radius: 3px;
-    }
-
-    .outcome strong {
-      display: block;
-      font: 600 11px/1.5 var(--mono);
-      color: var(--dark-cyan);
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      margin-bottom: 5px;
-    }
-
-    .outcome p {
-      color: #344B55;
-      font-size: 14px;
-    }
-
-    /* ========================================
-       OPTIONAL PROJECT IMAGES
-    ======================================== */
-
-    .project-image {
-      background: #071B33;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .project-image img {
-      width: 100%;
-      height: 240px;
-      object-fit: contain;
-    }
-
-    .project-image figcaption {
-      background: white;
-      color: var(--steel);
-      padding: 9px 15px;
-      font-size: 12px;
-    }
-
-    .featured-layout {
-      display: flex;
-      align-items: stretch;
-    }
-
-    .featured-layout .contribution-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .featured-layout .project-image {
-      width: 38%;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      border-bottom: 0;
-      border-right: 1px solid var(--line);
-    }
-
-    .featured-layout .project-image img {
-      height: auto;
-      max-height: 340px;
-      object-fit: contain;
-    }
-
-    /* ========================================
-       QUALIFICATION WORKFLOW
-    ======================================== */
-
-    .phase-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-      margin: 16px 0;
-    }
-
-    .phase {
-      background: var(--navy);
-      border-top: 3px solid var(--cyan);
-      padding: 12px 5px;
-      border-radius: 4px;
-      text-align: center;
-    }
-
-    .phase strong {
-      display: block;
-      color: var(--cyan);
-      font: 600 12px/1.4 var(--mono);
-      margin-bottom: 6px;
-    }
-
-    .phase span {
-      display: block;
-      color: white;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .phase small {
-      display: block;
-      color: var(--muted-light);
-      font-size: 11px;
-      margin-top: 5px;
-    }
-
-    /* ========================================
-       FOOTER
-    ======================================== */
-
-    .closing {
-      padding: 45px 0;
-      background: var(--navy);
-      color: white;
-    }
-
-    .closing h2 {
-      font-size: 27px;
-      margin-bottom: 20px;
-    }
-
-    .closing-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .closing .button {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    .closing .button:hover {
-      background: var(--cyan);
-      color: var(--graphite);
-    }
-
-    footer {
-      background: var(--graphite);
-      color: var(--muted-light);
-      padding: 27px 0;
-      border-top: 1px solid #344452;
-    }
-
-    .footer-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a:hover {
-      color: var(--cyan);
-    }
-
-    /* ========================================
-       RESPONSIVE DESIGN
-    ======================================== */
-
-    @media (max-width: 1050px) {
-
-      .nav {
-        flex-wrap: wrap;
-        padding: 14px 0;
-        gap: 12px;
-      }
-
-      nav {
-        gap: 16px;
-      }
-
-      .contribution-body {
-        padding: 20px;
-      }
-
-      .company-logo {
-        width: 180px;
-        height: 95px;
-      }
-
-    }
-
-    @media (max-width: 760px) {
-
-      html {
-        scroll-padding-top: 20px;
-      }
-
-      header {
-        position: relative;
-      }
-
-      .container {
-        width: calc(100% - 36px);
-      }
-
-      nav {
-        gap: 12px 16px;
-      }
-
-      nav a {
-        font-size: 13px;
-      }
-
-      .hero {
-        padding: 45px 0;
-      }
-
-      .company-section {
-        padding: 40px 0;
-      }
-
-      .company-header {
-        flex-wrap: wrap;
-        gap: 20px;
-      }
-
-      .company-logo {
-        width: 180px;
-      }
-
-      .overview-grid,
-      .contribution-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .featured-layout {
-        flex-direction: column;
-      }
-
-      .featured-layout .project-image {
-        width: 100%;
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .featured-layout .project-image img {
-        max-height: 300px;
-      }
-
-    }
-
-    @media (max-width: 510px) {
-
-      .company-directory {
-        grid-template-columns: 1fr;
-      }
-
-      .phase-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .section-heading {
-        font-size: 21px;
-      }
-
-      .section-heading::after {
-        display: none;
-      }
-
-      .closing-buttons .button {
-        width: 100%;
-      }
-
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      html {
-        scroll-behavior: auto;
-      }
-
-      * {
-        transition: none !important;
-      }
-
-    }
-
-  </style>
+:root{--navy:#051E39;--gold:#B39051;--dark-gold:#765A2C;--light-gold:#DEBD88;--paper:#FAF9F5;--white:#fff;--line:#E2DCCF;--muted:#526174;--muted-light:#CBD4DF;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.65 "Segoe UI",Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}img{display:block;max-width:100%}h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3,h4{line-height:1.2}p,li{color:var(--muted)}[hidden]{display:none!important}.container{width:min(1200px,calc(100% - 64px));margin:auto}.technical-label{font:600 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dark-gold)}.skip{position:absolute;top:-100px;left:12px;background:white;padding:12px;z-index:300}.skip:focus{top:12px}
+/* Navigation — same structure as index.html */
+header{position:sticky;top:0;z-index:100;background:var(--navy);color:white;border-bottom:1px solid #52627A}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}.brand{display:flex;align-items:center;gap:12px;white-space:nowrap}.brand strong{color:var(--gold);font-size:29px;letter-spacing:-.06em}.brand span{font:600 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted-light)}nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center}nav a{font-size:14px;color:#D2DBE3}nav a:hover,nav a[aria-current]{color:var(--light-gold)}
+/* Page introduction and directory */
+.hero{background-color:var(--navy);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:40px 40px;color:white;padding:62px 0 48px}.hero .technical-label{color:var(--light-gold)}.hero h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.045em;margin:12px 0 16px}.hero p{font-size:17px;color:var(--muted-light);max-width:840px}.directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:25px}.directory.four{grid-template-columns:repeat(4,minmax(0,1fr))}.button{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--dark-gold);color:var(--dark-gold);border-radius:5px;padding:12px 16px;font-size:14px;font-weight:600;transition:background .18s,color .18s}.hero .button,.closing .button{border-color:var(--gold);color:var(--light-gold)}.button:hover{background:var(--dark-gold);color:white}.hero .button:hover,.closing .button:hover{background:var(--gold);color:var(--navy)}
+/* Project groups and expandable case studies */
+.section{padding:45px 0 12px}.section:last-of-type{padding-bottom:55px}.group-title{display:flex;align-items:center;gap:12px;font-size:clamp(22px,3vw,30px);letter-spacing:-.025em;margin-bottom:18px}.group-title:after{content:"";height:1px;background:var(--line);flex:1}.group-intro{margin:-7px 0 18px;max-width:850px;font-size:15px}.case{background:white;border:1px solid var(--line);border-radius:7px;margin-bottom:15px;overflow:hidden;scroll-margin-top:12px}.case summary{list-style:none;cursor:pointer;padding:20px 25px;display:flex;align-items:center;justify-content:space-between;gap:20px}.case summary::-webkit-details-marker{display:none}.case summary:hover{background:#F9F6EE}.case summary h3{font-size:24px;letter-spacing:-.025em;margin-top:4px}.case .toggle{font-size:24px;color:var(--dark-gold);font-weight:400;flex:none}.case .toggle:before{content:"+"}.case[open] .toggle:before{content:"−"}.case[open] summary{border-bottom:1px solid var(--line)}.case-content{padding:24px 25px 27px}.overview{margin-bottom:22px}.overview h4,.detail-text h4{font-size:15px;margin-bottom:7px}.overview p{font-size:15px;max-width:1020px}.detail-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:28px;align-items:start}.detail-layout.no-media{grid-template-columns:1fr}.detail-text{min-width:0}.detail-text h4:not(:first-child){margin-top:17px}.detail-text p,.detail-text li{font-size:15px}.detail-text ul{padding-left:19px;margin:5px 0 0}.detail-text li+li{margin-top:5px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0 22px}.tag{background:#F2EBDC;color:var(--navy);font:12px/1.5 var(--mono);padding:5px 10px;border-radius:20px}.detail-heading{border-top:1px solid var(--line);padding-top:16px;font-size:18px;margin-bottom:12px}.result{border-left:3px solid var(--gold);padding:10px 13px;background:#F9F6EE;margin-top:15px}.result h4{color:var(--dark-gold);margin:0 0 5px!important}.result p{color:var(--navy)}
+/* Right-hand galleries; images open in a new tab. Missing files are skipped. */
+.gallery{min-width:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#F5F3ED}.gallery-stage{position:relative;background:#F5F3ED;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}.gallery-stage a{width:100%;height:100%;display:flex;align-items:center;justify-content:center}.gallery-stage img{width:100%;height:100%;object-fit:contain}.gallery-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:#687486;font:12px/1.5 var(--mono);letter-spacing:.04em}.gallery-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-top:1px solid var(--line);background:white}.gallery-nav button{border:1px solid var(--line);border-radius:4px;background:white;color:var(--navy);padding:3px 12px;cursor:pointer;font-weight:600}.gallery-nav button:hover{background:var(--navy);color:white}.gallery-caption{font-size:12px;color:var(--muted);text-align:center;flex:1}.gallery-caption small{display:block;font:11px/1.5 var(--mono);color:var(--dark-gold)}
+/* Internship sections */
+.company-section{padding:52px 0;border-bottom:1px solid var(--line)}.company-section.alternate{background:#F3EFE4}.company-header{display:flex;align-items:center;gap:28px;justify-content:space-between;margin-bottom:20px}.company-info{flex:1;min-width:0}.company-info h2{font-size:clamp(33px,5vw,47px);letter-spacing:-.035em;margin:8px 0 10px}.role{font-size:20px;font-weight:600;margin-bottom:8px}.company-info p{font-size:15px;max-width:850px}.company-logo{width:205px;height:105px;background:white;border:1px solid var(--line);border-radius:7px;display:grid;place-items:center;padding:16px;flex:none}.company-logo img{width:100%;height:100%;object-fit:contain;min-height:0}.company-skills{margin:0 0 22px}.company-skills .tags{margin-bottom:0}.contribution{background:white;border:1px solid var(--line);border-radius:7px;padding:23px 25px;margin-top:15px}.contribution h3{font-size:23px;letter-spacing:-.025em;margin:6px 0 15px}.contribution .detail-text h4{font-size:14px}.contribution .detail-text h4:not(:first-child){margin-top:13px}.contribution .detail-text p{font-size:15px}.phase-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0}.phase{border-top:3px solid var(--gold);background:var(--navy);border-radius:4px;padding:9px 3px;text-align:center;color:white}.phase strong{display:block;font:600 11px/1.4 var(--mono);color:var(--light-gold)}.phase span{display:block;font-size:11px;font-weight:600;overflow-wrap:anywhere}.phase small{display:block;font-size:10px;color:var(--muted-light)}
+/* Footer */
+.closing{background:var(--navy);padding:35px 0;color:white}.closing h2{font-size:25px;margin-bottom:15px}.closing-links{display:flex;gap:12px;flex-wrap:wrap}footer{background:var(--navy);color:var(--muted-light);padding:27px 0;border-top:1px solid #52627A}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px}.footer-links{display:flex;gap:20px;flex-wrap:wrap}.footer-links a:hover{color:var(--light-gold)}
+@media(max-width:1050px){.nav{flex-wrap:wrap;padding:14px 0;gap:12px}nav{gap:16px}.directory.four{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-layout{gap:20px}.company-logo{width:180px}}
+@media(max-width:760px){html{scroll-padding-top:20px}header{position:relative}.container{width:calc(100% - 36px)}nav{gap:12px 16px}nav a{font-size:13px}.hero{padding:43px 0 35px}.section,.company-section{padding:35px 0 10px}.company-section{padding-bottom:35px}.detail-layout{grid-template-columns:1fr}.company-header{flex-wrap:wrap;gap:15px}.company-info{flex-basis:100%}.case summary,.case-content,.contribution{padding:18px}.case summary h3,.contribution h3{font-size:21px}.gallery-stage{aspect-ratio:16/10}.directory{grid-template-columns:1fr}.closing-links .button{flex:1;min-width:150px}}
+@media(max-width:510px){.directory.four{grid-template-columns:1fr}.phase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.group-title:after{display:none}.closing-links .button{width:100%;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
-
-
 <body id="top">
-
-  <!-- ======================================
-       NAVIGATION
-  ======================================= -->
-
-  <header>
-
-    <div class="container nav">
-
-      <a class="brand" href="index.html"
-         aria-label="SB — Engineering Portfolio">
-
-        <strong>SB</strong>
-        <span>Engineering<br>Portfolio</span>
-
-      </a>
-
-      <nav aria-label="Main navigation">
-
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="container nav">
+    <a class="brand" href="index.html" aria-label="SB — Engineering Portfolio"><strong>SB</strong><span>Engineering<br>Portfolio</span></a>
+    <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
-
         <a href="projects.html">Projects</a>
-
-        <a href="professional.html"
-           aria-current="page">
-          Professional Experience
-        </a>
-
+        <a href="professional.html" aria-current="page">Professional Experience</a>
         <a href="index.html#about">About Me</a>
-
         <a href="index.html#resume">Resume</a>
-
         <a href="index.html#contact">Contact</a>
-
-      </nav>
-
-    </div>
-
-  </header>
-
-
-  <main>
-
-    <!-- ====================================
-         PAGE INTRODUCTION
-    ===================================== -->
-
-    <section class="hero">
-
-      <div class="container">
-
-        <div class="technical-label">
-          02 / Industry Experience
-        </div>
-
-        <h1>Professional Experience</h1>
-
-        <p>
-          Engineering experience across medical device
-          research and development, component qualification,
-          product reliability, mechanical design, quality
-          systems, and regulatory affairs.
-        </p>
-
-        <div class="company-directory">
-
-          <a class="button" href="#teleflex">
-            Teleflex <span>↓</span>
-          </a>
-
-          <a class="button" href="#olympus">
-            Olympus Corporation <span>↓</span>
-          </a>
-
-          <a class="button" href="#hologic">
-            Hologic <span>↓</span>
-          </a>
-
-        </div>
-
+    </nav>
+  </div></header>
+  <main id="main">
+<section class="hero"><div class="container"><div class="technical-label">02 / Industry Experience</div><h1>Professional Experience</h1><p>Engineering experience across medical device R&amp;D, component qualification, product reliability, mechanical design, quality systems and regulatory affairs.</p><div class="directory"><a class="button" href="#teleflex">Teleflex <span aria-hidden="true">↓</span></a><a class="button" href="#olympus">Olympus Corporation <span aria-hidden="true">↓</span></a><a class="button" href="#hologic">Hologic <span aria-hidden="true">↓</span></a></div></div></section>
+  <section class="company-section" id="teleflex"><div class="container">
+    <div class="company-header"><div class="company-info"><div class="technical-label">May–August 2026 / Maple Grove, MN</div><h2>Teleflex</h2><div class="role">R&amp;D Sustaining Engineering Intern</div><p>Global medical technology company specializing in vascular access, interventional, surgical and anesthesia devices.</p></div><div class="company-logo"><img src="assets/Prof-01.png" alt="Teleflex logo" loading="lazy" onerror="this.parentElement.hidden=true"></div></div>
+    <div class="company-skills"><div class="technical-label">Technical Skills</div><div class="tags"><span class="tag">Component Qualification</span><span class="tag">Test Method Development</span><span class="tag">SolidWorks</span><span class="tag">Failure Analysis</span><span class="tag">Root Cause Analysis</span><span class="tag">Tolerance Stack-Up</span><span class="tag">GD&amp;T</span><span class="tag">Technical Reporting</span><span class="tag">Supplier Coordination</span><span class="tag">Quality Systems</span></div></div>
+    <h3 class="group-title">Technical Contributions</h3>
+    <!-- Component Qualification Program -->
+    <article class="contribution">
+      <div class="technical-label">01 / Qualification &amp; Validation</div><h3>Component Qualification Program</h3>
+      <div class="detail-layout">
+        <div class="detail-text"><h4>Situation &amp; Task</h4><p>A replacement component was required while maintaining device performance, manufacturing compatibility and clinical usability.</p><h4>Action</h4><p>Developed a four-phase evaluation framework; conducted component and subassembly testing for dimensions, tensile properties, durability and functional interactions. Analyzed results against baseline specifications, authored technical reports and initiated manufacturing evaluation with standardized operator feedback.</p><div class="phase-grid" aria-label="Qualification phase status"><div class="phase"><strong>01</strong><span>Component</span><small>Executed</small></div><div class="phase"><strong>02</strong><span>Subassembly</span><small>Executed</small></div><div class="phase"><strong>03</strong><span>Manufacturing</span><small>Initiated</small></div><div class="phase"><strong>04</strong><span>Clinical</span><small>Planned</small></div></div><div class="result"><h4>Result</h4><p>Supported candidate down-selection and supplier transition. Outlined clinical evaluation for implementation after my internship.</p></div></div>
+        <figure class="gallery" data-images="[[&quot;assets/Prof-02.png&quot;, &quot;Component qualification framework&quot;]]" data-optional="true">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
       </div>
-
-    </section>
-
-
-    <!-- ====================================
-         TELEFLEX
-    ===================================== -->
-
-    <section id="teleflex" class="company-section">
-
-      <div class="container">
-
-        <div class="company-header">
-
-          <div class="company-info">
-
-            <div class="technical-label">
-              May–August 2026 / Maple Grove, MN
-            </div>
-
-            <h2>Teleflex</h2>
-
-            <div class="position">
-              R&amp;D Sustaining Engineering Intern
-            </div>
-
-            <p class="company-description">
-              Global medical technology company specializing
-              in vascular access, interventional, surgical,
-              and anesthesia devices.
-            </p>
-
-          </div>
-
-          <div class="company-logo">
-
-            <img
-              src="assets/Professional-001-Teleflex-Logo.png"
-              alt="Teleflex logo"
-              loading="lazy"
-              onerror="this.parentElement.hidden=true">
-
-          </div>
-
-        </div>
-
-
-        <!-- TELEFLEX OVERVIEW -->
-
-        <div class="overview-grid">
-
-          <article class="overview-card">
-
-            <h3>Key Accomplishments</h3>
-
-            <ul class="accomplishments">
-
-              <li>
-                Developed and executed a multi-phase
-                component qualification program.
-              </li>
-
-              <li>
-                Redesigned mechanical connections to
-                substantially exceed established
-                performance requirements in testing.
-              </li>
-
-              <li>
-                Helped resolve a production-critical hold
-                through tolerance analysis and supplier
-                coordination.
-              </li>
-
-              <li>
-                Supported a three-day BSI surveillance audit.
-              </li>
-
-            </ul>
-
-          </article>
-
-          <article class="overview-card">
-
-            <h3>Technical Skills</h3>
-
-            <div class="tags">
-
-              <span class="tag">Component Qualification</span>
-              <span class="tag">Test Method Development</span>
-              <span class="tag">Experimental Data Analysis</span>
-              <span class="tag">Root Cause Analysis</span>
-              <span class="tag">Failure Analysis</span>
-              <span class="tag">SolidWorks</span>
-              <span class="tag">Mechanical Design</span>
-              <span class="tag">Tolerance Analysis</span>
-              <span class="tag">GD&amp;T</span>
-              <span class="tag">Technical Reporting</span>
-              <span class="tag">Supplier Engineering</span>
-              <span class="tag">Quality Systems</span>
-              <span class="tag">Audit Support</span>
-
-            </div>
-
-          </article>
-
-        </div>
-
-
-        <h3 class="section-heading">
-          Technical Contributions
-        </h3>
-
-        <div class="contribution-grid">
-
-
-          <!-- TELEFLEX 01 -->
-
-          <article class="contribution-card">
-
-            <figure class="project-image">
-
-              <a href="assets/Professional-002-Teleflex-CQP.png"
-                 target="_blank" rel="noopener">
-
-                <img
-                  src="assets/Professional-002-Teleflex-CQP.png"
-                  alt="Component qualification framework"
-                  loading="lazy"
-                  onerror="this.closest('figure').hidden=true">
-
-              </a>
-
-              <figcaption>
-                Multi-phase component qualification framework
-              </figcaption>
-
-            </figure>
-
-            <div class="contribution-body">
-
-              <div class="technical-label">
-                01 / Qualification &amp; Validation
-              </div>
-
-              <h3>Component Qualification Program</h3>
-
-              <h4>Engineering Objective</h4>
-
-              <p>
-                Identify a suitable replacement component
-                while maintaining device performance,
-                manufacturing compatibility, and clinical
-                usability.
-              </p>
-
-              <div class="phase-grid">
-
-                <div class="phase">
-                  <strong>01</strong>
-                  <span>Component</span>
-                  <small>Executed</small>
-                </div>
-
-                <div class="phase">
-                  <strong>02</strong>
-                  <span>Subassembly</span>
-                  <small>Executed</small>
-                </div>
-
-                <div class="phase">
-                  <strong>03</strong>
-                  <span>Manufacturing</span>
-                  <small>Initiated</small>
-                </div>
-
-                <div class="phase">
-                  <strong>04</strong>
-                  <span>Clinical</span>
-                  <small>Planned</small>
-                </div>
-
-              </div>
-
-              <h4>Engineering Contributions</h4>
-
-              <ul>
-
-                <li>
-                  Developed a four-phase qualification
-                  framework to progressively evaluate
-                  candidates at increasing levels of
-                  system complexity.
-                </li>
-
-                <li>
-                  Conducted dimensional, tensile,
-                  elongation, durability, and functional
-                  subassembly testing.
-                </li>
-
-                <li>
-                  Analyzed experimental results against
-                  baseline performance and established
-                  specifications.
-                </li>
-
-                <li>
-                  Authored technical reports documenting
-                  methodologies, comparative results,
-                  limitations, and recommendations.
-                </li>
-
-                <li>
-                  Initiated manufacturing evaluations,
-                  developed an operator feedback survey,
-                  and outlined subsequent clinical
-                  assessment activities.
-                </li>
-
-              </ul>
-
-              <div class="outcome">
-
-                <strong>Outcome</strong>
-
-                <p>
-                  Supported candidate down-selection and
-                  established the technical basis for
-                  continued qualification and supplier
-                  transition.
-                </p>
-
-              </div>
-
-            </div>
-
-          </article>
-
-
-          <!-- TELEFLEX 02 -->
-
-          <article class="contribution-card">
-
-            <figure class="project-image">
-
-              <a href="assets/Professional-003-Teleflex-CQP.png"
-                 target="_blank" rel="noopener">
-
-                <img
-                  src="assets/Professional-003-Teleflex-CQP.png"
-                  alt="Mechanical reliability investigation"
-                  loading="lazy"
-                  onerror="this.closest('figure').hidden=true">
-
-              </a>
-
-              <figcaption>
-                Mechanical reliability investigation
-              </figcaption>
-
-            </figure>
-
-            <div class="contribution-body">
-
-              <div class="technical-label">
-                02 / Mechanical Design &amp; Reliability
-              </div>
-
-              <h3>Product Reliability Investigation</h3>
-
-              <h4>Root Cause Analysis</h4>
-
-              <ul>
-
-                <li>
-                  Conducted burst-pressure and leakage
-                  testing to characterize failure modes.
-                </li>
-
-                <li>
-                  Performed component disassembly and
-                  microscopic inspection to correlate
-                  physical defects with observed failures.
-                </li>
-
-              </ul>
-
-              <h4>Design &amp; Process Evaluation</h4>
-
-              <ul>
-
-                <li>
-                  Developed 11 alternative side-barb
-                  geometries in SolidWorks using a
-                  quick-connect configuration to isolate
-                  the feature under investigation.
-                </li>
-
-                <li>
-                  Evaluated geometries through
-                  burst-pressure and tensile pull-off
-                  testing.
-                </li>
-
-                <li>
-                  Independently evaluated alternative
-                  tubing attachment processes using the
-                  original barb geometry.
-                </li>
-
-                <li>
-                  Combined the highest-performing geometry
-                  and attachment process, then retested
-                  the integrated solution.
-                </li>
-
-                <li>
-                  Supported experimental evaluation of
-                  alternative overmolding and coil
-                  termination configurations.
-                </li>
-
-              </ul>
-
-              <div class="outcome">
-
-                <strong>Outcome</strong>
-
-                <p>
-                  Improved mechanical connection
-                  performance from below specification
-                  to substantially exceeding established
-                  requirements in testing.
-                </p>
-
-              </div>
-
-            </div>
-
-          </article>
-
-
-          <!-- TELEFLEX 03 -->
-
-          <article class="contribution-card">
-
-            <div class="contribution-body">
-
-              <div class="technical-label">
-                03 / Engineering Analysis
-              </div>
-
-              <h3>Tolerance Analysis &amp; Production Support</h3>
-
-              <h4>Engineering Challenge</h4>
-
-              <p>
-                Address a time-critical dimensional
-                nonconformance that resulted in a
-                production hold and threatened
-                manufacturing continuity.
-              </p>
-
-              <h4>Engineering Contributions</h4>
-
-              <ul>
-
-                <li>
-                  Performed tolerance stack-up analysis
-                  to establish functionally acceptable
-                  dimensional limits.
-                </li>
-
-                <li>
-                  Coordinated with regulatory personnel
-                  to evaluate the implications of
-                  specification changes.
-                </li>
-
-                <li>
-                  Generated engineering drawing redlines
-                  and communicated revised requirements
-                  to the supplier.
-                </li>
-
-                <li>
-                  Supported identification of long-term
-                  corrective actions involving mold tooling
-                  and injection molding parameters.
-                </li>
-
-              </ul>
-
-              <div class="outcome">
-
-                <strong>Outcome</strong>
-
-                <p>
-                  Supported release of the production
-                  hold and restoration of manufacturing
-                  continuity.
-                </p>
-
-              </div>
-
-            </div>
-
-          </article>
-
-
-          <!-- TELEFLEX 04 -->
-
-          <article class="contribution-card">
-
-            <div class="contribution-body">
-
-              <div class="technical-label">
-                04 / Quality &amp; Regulatory
-              </div>
-
-              <h3>Regulatory &amp; Quality Audit Support</h3>
-
-              <h4>Audit Responsibilities</h4>
-
-              <ul>
-
-                <li>
-                  Served as a document coordinator during
-                  a three-day BSI surveillance audit.
-                </li>
-
-                <li>
-                  Retrieved controlled design,
-                  manufacturing, and quality records
-                  across multiple quality management
-                  systems.
-                </li>
-
-                <li>
-                  Observed auditor questioning and
-                  documentation review.
-                </li>
-
-              </ul>
-
-              <div class="outcome">
-
-                <strong>Professional Development</strong>
-
-                <p>
-                  Developed a practical understanding
-                  of regulatory expectations, engineering
-                  documentation traceability, and the
-                  relationships between design and
-                  quality records.
-                </p>
-
-              </div>
-
-            </div>
-
-          </article>
-
-        </div>
-
+    </article>
+    <!-- Product Reliability Investigation -->
+    <article class="contribution">
+      <div class="technical-label">02 / Mechanical Design &amp; Reliability</div><h3>Product Reliability Investigation</h3>
+      <div class="detail-layout">
+        <div class="detail-text"><h4>Situation &amp; Task</h4><p>Mechanical connection failures required investigation and improved performance.</p><h4>Action</h4><p>Characterized failure modes using burst-pressure testing, disassembly and microscopy. Designed 11 alternative side-barb geometries in SolidWorks using quick-connect test configurations. Independently tested geometry and attachment-process alternatives for burst pressure and tensile pull-off strength, then combined and retested the best candidates. Also tested alternative overmolding and coil termination configurations.</p><div class="result"><h4>Result</h4><p>The combined design and process moved connection performance from below specification to substantially exceeding established requirements in testing.</p></div></div>
+        <figure class="gallery" data-images="[[&quot;assets/Prof-03.png&quot;, &quot;Approved reliability investigation graphic&quot;]]" data-optional="true">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
       </div>
-
-    </section>
-
-
-    <!-- ====================================
-         OLYMPUS CORPORATION
-    ===================================== -->
-
-    <section id="olympus"
-             class="company-section alternate">
-
-      <div class="container">
-
-        <div class="company-header">
-
-          <div class="company-info">
-
-            <div class="technical-label">
-              May–August 2025 / Westborough, MA
-            </div>
-
-            <h2>Olympus Corporation</h2>
-
-            <div class="position">
-              International Regulatory Affairs Intern
-            </div>
-
-            <p class="company-description">
-              Global medical technology company
-              specializing in endoscopy, minimally
-              invasive procedures, and diagnostic
-              and therapeutic technologies.
-            </p>
-
-          </div>
-
-          <div class="company-logo">
-
-            <img
-              src="assets/Professional-009-Olympus-Logo.png"
-              alt="Olympus Corporation logo"
-              loading="lazy"
-              onerror="this.parentElement.hidden=true">
-
-          </div>
-
-        </div>
-
-
-        <!-- OLYMPUS OVERVIEW -->
-
-        <div class="overview-grid">
-
-          <article class="overview-card">
-
-            <h3>Key Accomplishments</h3>
-
-            <ul class="accomplishments">
-
-              <li>
-                Developed and implemented an Excel/VBA
-                regulatory data processing application.
-              </li>
-
-              <li>
-                Supported verification and remediation
-                of regulatory documentation.
-              </li>
-
-              <li>
-                Processed controlled documentation
-                updates and change orders using Agile PLM.
-              </li>
-
-            </ul>
-
-          </article>
-
-          <article class="overview-card">
-
-            <h3>Technical Skills</h3>
-
-            <div class="tags">
-
-              <span class="tag">Excel/VBA</span>
-              <span class="tag">Workflow Automation</span>
-              <span class="tag">Data Analysis</span>
-              <span class="tag">Interface Development</span>
-              <span class="tag">Software Documentation</span>
-              <span class="tag">Agile PLM</span>
-              <span class="tag">Change Control</span>
-              <span class="tag">Regulatory Affairs</span>
-              <span class="tag">Data Integrity</span>
-              <span class="tag">Cross-Functional Collaboration</span>
-
-            </div>
-
-          </article>
-
-        </div>
-
-
-        <h3 class="section-heading">
-          Technical Contributions
-        </h3>
-
-        <div class="contribution-grid">
-
-
-          <!-- OLYMPUS 01 -->
-
-          <article class="contribution-card full-width">
-
-            <div class="featured-layout">
-
-              <figure class="project-image">
-
-                <a href="assets/Professional-010-Olympus-RAT.png"
-                   target="_blank" rel="noopener">
-
-                  <img
-                    src="assets/Professional-010-Olympus-RAT.png"
-                    alt="Regulatory data processing tool interface"
-                    loading="lazy"
-                    onerror="this.closest('figure').hidden=true">
-
-                </a>
-
-                <figcaption>
-                  Regulatory data processing tool interface
-                </figcaption>
-
-              </figure>
-
-              <div class="contribution-body">
-
-                <div class="technical-label">
-                  01 / Software Development &amp; Automation
-                </div>
-
-                <h3>Regulatory Data Automation Tool</h3>
-
-                <h4>Development Objective</h4>
-
-                <p>
-                  Improve the efficiency of reviewing
-                  large regulatory datasets and identifying
-                  duplicate, inaccurate, and outdated
-                  records.
-                </p>
-
-                <h4>Technical Contributions</h4>
-
-                <ul>
-
-                  <li>
-                    Analyzed existing workflows and
-                    established software requirements
-                    for usability, maintainability,
-                    and system compatibility.
-                  </li>
-
-                  <li>
-                    Developed an Excel/VBA application
-                    integrating automated data processing,
-                    filtering, sorting, and discrepancy
-                    identification.
-                  </li>
-
-                  <li>
-                    Designed a centralized user interface
-                    supporting data import, editing,
-                    review, and export.
-                  </li>
-
-                  <li>
-                    Integrated the application into an
-                    existing shared-file workflow and
-                    supported initial user adoption.
-                  </li>
-
-                  <li>
-                    Authored a user guide and technical
-                    background document to support
-                    continued implementation.
-                  </li>
-
-                </ul>
-
-                <div class="outcome">
-
-                  <strong>Outcome</strong>
-
-                  <p>
-                    Delivered a documented software tool
-                    that streamlined regulatory data
-                    review and supported continued use
-                    by regulatory affairs personnel.
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </article>
-
-
-          <!-- OLYMPUS 02 -->
-
-          <article class="contribution-card">
-
-            <div class="contribution-body">
-
-              <div class="technical-label">
-                02 / Regulatory Documentation
-              </div>
-
-              <h3>Regulatory Data &amp; Documentation</h3>
-
-              <ul>
-
-                <li>
-                  Reviewed regulatory item data to identify
-                  duplicate entries, incorrect contingency
-                  flags, and outdated records.
-                </li>
-
-                <li>
-                  Supported verification and correction of
-                  Key Contributor Establishment (KCE)
-                  records across product lines.
-                </li>
-
-                <li>
-                  Coordinated with stakeholders to validate
-                  facility information and resolve
-                  documentation discrepancies.
-                </li>
-
-              </ul>
-
-            </div>
-
-          </article>
-
-
-          <!-- OLYMPUS 03 -->
-
-          <article class="contribution-card">
-
-            <div class="contribution-body">
-
-              <div class="technical-label">
-                03 / Product Lifecycle Management
-              </div>
-
-              <h3>Engineering Change Control</h3>
-
-              <ul>
-
-                <li>
-                  Processed controlled documentation
-                  updates and change orders using
-                  Agile PLM.
-                </li>
-
-                <li>
-                  Supported revisions to standard
-                  operating procedures and work
-                  instructions.
-                </li>
-
-                <li>
-                  Developed experience with documentation
-                  traceability, change management, and
-                  regulatory requirements throughout the
-                  medical device product lifecycle.
-                </li>
-
-              </ul>
-
-            </div>
-
-          </article>
-
-        </div>
-
+    </article>
+    <!-- Tolerance Analysis &amp; Production Support -->
+    <article class="contribution">
+      <div class="technical-label">03 / Engineering Analysis</div><h3>Tolerance Analysis &amp; Production Support</h3>
+      <div class="detail-layout no-media">
+        <div class="detail-text"><h4>Situation &amp; Task</h4><p>A time-critical dimensional nonconformance placed production on hold.</p><h4>Action</h4><p>Performed tolerance stack-up analysis to establish functional limits, assessed proposed changes with regulatory personnel, generated drawing redlines and coordinated revised requirements with the supplier. Supported longer-term tooling and injection molding parameter investigations.</p><div class="result"><h4>Result</h4><p>Helped release the production hold and restore manufacturing continuity.</p></div></div>
+        
       </div>
-
-    </section>
-
-
-    <!-- ====================================
-         HOLOGIC
-    ===================================== -->
-
-    <section id="hologic" class="company-section">
-
-      <div class="container">
-
-        <div class="company-header">
-
-          <div class="company-info">
-
-            <div class="technical-label">
-              May–August 2023 / Marlborough, MA
-            </div>
-
-            <h2>Hologic</h2>
-
-            <div class="position">
-              R&amp;D Mechanical Engineering Intern
-            </div>
-
-            <p class="company-description">
-              Global medical technology company developing
-              diagnostic systems, medical imaging
-              technologies, and surgical solutions.
-            </p>
-
-          </div>
-
-          <div class="company-logo">
-
-            <img
-              src="assets/Professional-012-Hologic-Logo.png"
-              alt="Hologic logo"
-              loading="lazy"
-              onerror="this.parentElement.hidden=true">
-
-          </div>
-
-        </div>
-
-
-        <!-- HOLOGIC OVERVIEW -->
-
-        <div class="overview-grid">
-
-          <article class="overview-card">
-
-            <h3>Key Accomplishments</h3>
-
-            <ul class="accomplishments">
-
-              <li>
-                Designed an adjustable camera mounting
-                assembly for automated diagnostic equipment.
-              </li>
-
-              <li>
-                Investigated equipment malfunctions
-                through troubleshooting and quality
-                assurance testing.
-              </li>
-
-              <li>
-                Supported competitive diagnostic
-                product analysis.
-              </li>
-
-            </ul>
-
-          </article>
-
-          <article class="overview-card">
-
-            <h3>Technical Skills</h3>
-
-            <div class="tags">
-
-              <span class="tag">Mechanical Design</span>
-              <span class="tag">CAD Modeling</span>
-              <span class="tag">Fixture Design</span>
-              <span class="tag">Hardware Integration</span>
-              <span class="tag">System Troubleshooting</span>
-              <span class="tag">Mechanical Testing</span>
-              <span class="tag">Quality Assurance</span>
-              <span class="tag">Competitive Analysis</span>
-
-            </div>
-
-          </article>
-
-        </div>
-
-
-        <h3 class="section-heading">
-          Technical Contributions
-        </h3>
-
-        <div class="contribution-grid">
-
-
-          <!-- HOLOGIC 01 -->
-
-          <article class="contribution-card full-width">
-
-            <div class="featured-layout">
-
-              <figure class="project-image">
-
-                <a href="assets/Professional-013-Hologic-CameraMount.png"
-                   target="_blank" rel="noopener">
-
-                  <img
-                    src="assets/Professional-013-Hologic-CameraMount.png"
-                    alt="Adjustable camera mounting assembly"
-                    loading="lazy"
-                    onerror="this.closest('figure').hidden=true">
-
-                </a>
-
-                <figcaption>
-                  Adjustable camera mounting assembly
-                </figcaption>
-
-              </figure>
-
-              <div class="contribution-body">
-
-                <div class="technical-label">
-                  01 / Mechanical Design
-                </div>
-
-                <h3>Adjustable Camera Mount Design</h3>
-
-                <h4>Engineering Objective</h4>
-
-                <p>
-                  Improve camera positioning within
-                  automated diagnostic equipment to
-                  facilitate error detection and hardware
-                  troubleshooting.
-                </p>
-
-                <h4>Engineering Contributions</h4>
-
-                <ul>
-
-                  <li>
-                    Designed an adjustable camera mounting
-                    assembly compatible with existing
-                    equipment geometry and mounting
-                    constraints.
-                  </li>
-
-                  <li>
-                    Addressed camera positioning,
-                    adjustability, and mechanical
-                    integration requirements.
-                  </li>
-
-                </ul>
-
-                <div class="outcome">
-
-                  <strong>Outcome</strong>
-
-                  <p>
-                    Enabled camera repositioning to improve
-                    visibility of equipment operation and
-                    support diagnostic troubleshooting.
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </article>
-
-
-          <!-- HOLOGIC 02 -->
-
-          <article class="contribution-card">
-
-            <div class="contribution-body">
-
-              <div class="technical-label">
-                02 / Testing &amp; Troubleshooting
-              </div>
-
-              <h3>Diagnostic Equipment Testing</h3>
-
-              <ul>
-
-                <li>
-                  Investigated equipment malfunctions
-                  through systematic examination of
-                  hardware operation and observed
-                  failure conditions.
-                </li>
-
-                <li>
-                  Conducted quality assurance testing
-                  to evaluate diagnostic system
-                  performance and identify operational
-                  errors.
-                </li>
-
-                <li>
-                  Collaborated with engineering personnel
-                  during troubleshooting and performance
-                  evaluation.
-                </li>
-
-              </ul>
-
-            </div>
-
-          </article>
-
-
-          <!-- HOLOGIC 03 -->
-
-          <article class="contribution-card">
-
-            <div class="contribution-body">
-
-              <div class="technical-label">
-                03 / Product Analysis
-              </div>
-
-              <h3>Competitive Product Analysis</h3>
-
-              <ul>
-
-                <li>
-                  Reviewed competing diagnostic
-                  technologies and evaluated relevant
-                  product characteristics.
-                </li>
-
-                <li>
-                  Supported cross-functional assessments
-                  of alternative product designs and
-                  technologies.
-                </li>
-
-              </ul>
-
-            </div>
-
-          </article>
-
-        </div>
-
+    </article>
+    <!-- Regulatory &amp; Quality Audit Support -->
+    <article class="contribution">
+      <div class="technical-label">04 / Quality Systems</div><h3>Regulatory &amp; Quality Audit Support</h3>
+      <div class="detail-layout no-media">
+        <div class="detail-text"><h4>Situation &amp; Task</h4><p>Supported a three-day BSI surveillance audit.</p><h4>Action</h4><p>Retrieved controlled design, manufacturing and quality records across multiple quality management systems and observed auditor review.</p><div class="result"><h4>Result</h4><p>Gained practical understanding of document traceability and regulatory expectations.</p></div></div>
+        
       </div>
-
-    </section>
-
-
-    <!-- ====================================
-         CLOSING NAVIGATION
-    ===================================== -->
-
-    <section class="closing">
-
-      <div class="container">
-
-        <h2>Explore More</h2>
-
-        <div class="closing-buttons">
-
-          <a class="button" href="projects.html">
-            Engineering Projects <span>→</span>
-          </a>
-
-          <a class="button" href="index.html#resume">
-            Resume <span>→</span>
-          </a>
-
-          <a class="button" href="index.html#contact">
-            Contact <span>→</span>
-          </a>
-
-        </div>
-
+    </article>
+  </div></section>
+  <section class="company-section alternate" id="olympus"><div class="container">
+    <div class="company-header"><div class="company-info"><div class="technical-label">May–August 2025 / Westborough, MA</div><h2>Olympus Corporation</h2><div class="role">International Regulatory Affairs Intern</div><p>Global medical technology company specializing in endoscopy, minimally invasive procedures, and diagnostic and therapeutic technologies.</p></div><div class="company-logo"><img src="assets/Prof-04.png" alt="Olympus Corporation logo" loading="lazy" onerror="this.parentElement.hidden=true"></div></div>
+    <div class="company-skills"><div class="technical-label">Technical Skills</div><div class="tags"><span class="tag">Excel/VBA</span><span class="tag">Workflow Automation</span><span class="tag">Data Analysis</span><span class="tag">Interface Development</span><span class="tag">Software Documentation</span><span class="tag">Agile PLM</span><span class="tag">Change Control</span><span class="tag">Regulatory Documentation</span><span class="tag">Data Integrity</span></div></div>
+    <h3 class="group-title">Technical Contributions</h3>
+    <!-- Regulatory Data Automation Tool -->
+    <article class="contribution">
+      <div class="technical-label">01 / Software Development</div><h3>Regulatory Data Automation Tool</h3>
+      <div class="detail-layout">
+        <div class="detail-text"><h4>Situation &amp; Task</h4><p>Manual regulatory data review required a more efficient method for identifying inconsistent, duplicate and outdated records.</p><h4>Action</h4><p>Analyzed workflows and developed an Excel/VBA application with a centralized control interface for data import, filtering, sorting, discrepancy identification, editing and export. Integrated the tool with a shared-file workflow and wrote user and technical documentation.</p><div class="result"><h4>Result</h4><p>Delivered a documented application that supported initial adoption by regulatory affairs personnel and streamlined data review.</p></div></div>
+        <figure class="gallery" data-images="[[&quot;assets/Prof-05.png&quot;, &quot;Approved or reconstructed software interface&quot;]]" data-optional="true">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
       </div>
-
-    </section>
-
+    </article>
+    <!-- Regulatory Data &amp; Documentation -->
+    <article class="contribution">
+      <div class="technical-label">02 / Data Integrity</div><h3>Regulatory Data &amp; Documentation</h3>
+      <div class="detail-layout no-media">
+        <div class="detail-text"><h4>Situation &amp; Task</h4><p>Regulatory records required verification and remediation.</p><h4>Action</h4><p>Reviewed duplicate records, contingency flags and items requiring review or inactive status. Coordinated with stakeholders to validate facility information and update KCE records.</p><div class="result"><h4>Result</h4><p>Supported improved regulatory record accuracy and documentation consistency.</p></div></div>
+        
+      </div>
+    </article>
+    <!-- Engineering Change Control -->
+    <article class="contribution">
+      <div class="technical-label">03 / Product Lifecycle Management</div><h3>Engineering Change Control</h3>
+      <div class="detail-layout no-media">
+        <div class="detail-text"><h4>Situation &amp; Task</h4><p>Controlled documents required updates through established change processes.</p><h4>Action</h4><p>Processed document changes and engineering change orders in Agile PLM; supported updates to standard operating procedures and work instructions.</p><div class="result"><h4>Result</h4><p>Developed practical experience in document traceability, change control and regulated product lifecycle management.</p></div></div>
+        
+      </div>
+    </article>
+  </div></section>
+  <section class="company-section" id="hologic"><div class="container">
+    <div class="company-header"><div class="company-info"><div class="technical-label">May–August 2023 / Marlborough, MA</div><h2>Hologic</h2><div class="role">R&amp;D Mechanical Engineering Intern</div><p>Global medical technology company developing diagnostic systems, medical imaging and surgical technologies.</p></div><div class="company-logo"><img src="assets/Prof-06.png" alt="Hologic logo" loading="lazy" onerror="this.parentElement.hidden=true"></div></div>
+    <div class="company-skills"><div class="technical-label">Technical Skills</div><div class="tags"><span class="tag">Mechanical Design</span><span class="tag">CAD Modeling</span><span class="tag">Fixture Design</span><span class="tag">Hardware Integration</span><span class="tag">System Troubleshooting</span><span class="tag">Mechanical Testing</span><span class="tag">Quality Assurance</span><span class="tag">Competitive Analysis</span></div></div>
+    <h3 class="group-title">Technical Contributions</h3>
+    <!-- Adjustable Camera Mount Design -->
+    <article class="contribution">
+      <div class="technical-label">01 / Mechanical Design</div><h3>Adjustable Camera Mount Design</h3>
+      <div class="detail-layout">
+        <div class="detail-text"><h4>Situation &amp; Task</h4><p>Camera positioning within automated diagnostic equipment needed to support error detection and troubleshooting.</p><h4>Action</h4><p>Designed an adjustable mounting assembly around existing hardware geometry, camera positioning and integration constraints.</p><div class="result"><h4>Result</h4><p>Enabled camera repositioning to support observation of equipment operation and diagnostic troubleshooting.</p></div></div>
+        <figure class="gallery" data-images="[[&quot;assets/Prof-07.png&quot;, &quot;Approved camera mount photograph or conceptual illustration&quot;]]" data-optional="true">
+          <div class="gallery-stage"><div class="gallery-placeholder">Supporting images to be added</div><a hidden target="_blank" rel="noopener" aria-label="Open full-size image"><img alt=""></a></div>
+          <div class="gallery-nav" hidden><button type="button" data-prev aria-label="Previous image">‹</button><figcaption class="gallery-caption" aria-live="polite"></figcaption><button type="button" data-next aria-label="Next image">›</button></div>
+        </figure>
+      </div>
+    </article>
+    <!-- Diagnostic Equipment Testing &amp; Troubleshooting -->
+    <article class="contribution">
+      <div class="technical-label">02 / Testing &amp; Troubleshooting</div><h3>Diagnostic Equipment Testing &amp; Troubleshooting</h3>
+      <div class="detail-layout no-media">
+        <div class="detail-text"><h4>Situation &amp; Task</h4><p>Diagnostic equipment malfunctions required systematic evaluation.</p><h4>Action</h4><p>Examined hardware operation and failure conditions, performed quality assurance testing and collaborated with engineering personnel during troubleshooting.</p><div class="result"><h4>Result</h4><p>Supported identification and evaluation of operational and hardware-related issues.</p></div></div>
+        
+      </div>
+    </article>
+    <!-- Competitive Product Analysis -->
+    <article class="contribution">
+      <div class="technical-label">03 / Product Analysis</div><h3>Competitive Product Analysis</h3>
+      <div class="detail-layout no-media">
+        <div class="detail-text"><h4>Situation &amp; Task</h4><p>The engineering team evaluated alternative diagnostic technologies.</p><h4>Action</h4><p>Reviewed competing products and relevant design characteristics, supporting comparative assessments.</p><div class="result"><h4>Result</h4><p>Contributed to understanding alternative product approaches and technologies.</p></div></div>
+        
+      </div>
+    </article>
+  </div></section>
+  <section class="closing"><div class="container"><h2>Explore More</h2><div class="closing-links"><a class="button" href="projects.html">Engineering Projects <span>→</span></a><a class="button" href="index.html#resume">Resume <span>→</span></a><a class="button" href="index.html#contact">Contact <span>→</span></a></div></div></section>
   </main>
-
-
-  <!-- ======================================
-       FOOTER
-  ======================================= -->
-
-  <footer>
-
-    <div class="container footer-row">
-
-      <span>
-        © 2026 Sam Brewster · Engineering Portfolio
-      </span>
-
-      <div class="footer-links">
-
-        <a href="index.html">Home</a>
-
-        <a href="projects.html">Projects</a>
-
-        <a href="professional.html">
-          Professional
-        </a>
-
-        <a href="#top">Back to Top ↑</a>
-
-      </div>
-
-    </div>
-
-  </footer>
-
+  <footer><div class="container footer-row"><span>© 2026 Sam Brewster · Engineering Portfolio</span><div class="footer-links"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="professional.html">Professional</a><a href="#top">Back to Top ↑</a></div></div></footer>
+  <script>
+// Gallery files are configured in each figure's data-images attribute.
+// Unavailable images are skipped; use only approved images in a public repository.
+document.querySelectorAll('.gallery').forEach(gallery => {
+  const items = JSON.parse(gallery.dataset.images);
+  const stage = gallery.querySelector('.gallery-stage');
+  const link = stage.querySelector('a');
+  const image = link.querySelector('img');
+  const placeholder = stage.querySelector('.gallery-placeholder');
+  const controls = gallery.querySelector('.gallery-nav');
+  const caption = gallery.querySelector('.gallery-caption');
+  const previous = controls.querySelector('[data-prev]');
+  const next = controls.querySelector('[data-next]');
+  let available = [], current = 0, started = false;
+  function show() {
+    const item = available[current];
+    if (!item) return;
+    image.src = item[0]; image.alt = item[1]; link.href = item[0];
+    link.hidden = false; placeholder.hidden = true; controls.hidden = false;
+    caption.textContent = item[1];
+    const count = document.createElement('small');
+    count.textContent = `${current+1} / ${available.length}`;
+    caption.appendChild(count);
+    previous.hidden = next.hidden = available.length < 2;
+  }
+  previous.addEventListener('click', () => { current = (current - 1 + available.length) % available.length; show(); });
+  next.addEventListener('click', () => { current = (current + 1) % available.length; show(); });
+  async function load() {
+    if (started) return; started = true;
+    const checked = await Promise.all(items.map(item => new Promise(resolve => {
+      const probe = new Image(); probe.onload = () => resolve(item); probe.onerror = () => resolve(null); probe.src = item[0];
+    })));
+    available = checked.filter(Boolean);
+    if (available.length) show();
+    else if (gallery.dataset.optional === 'true') {
+      gallery.hidden = true; gallery.closest('.detail-layout').classList.add('no-media');
+    }
+  }
+  const details = gallery.closest('details');
+  if (details && !details.open) details.addEventListener('toggle', () => { if (details.open) load(); });
+  else load();
+});
+// Expand the exact case study linked from the homepage or directory.
+function openLinkedProject() {
+  if (!location.hash) return;
+  let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  if (!target) return;
+  if (target.matches('details')) target.open = true;
+  requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+}
+window.addEventListener('hashchange', openLinkedProject);
+window.addEventListener('load', openLinkedProject);
+// Also expand when the same anchor is clicked again.
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+  if (a.hash === location.hash) openLinkedProject();
+}));
+</script>
 </body>
-
 </html>
