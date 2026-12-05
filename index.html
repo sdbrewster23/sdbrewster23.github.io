@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sam Brewster — Mechanical Design, Robotics and Product Development. Engineering projects and medical device industry experience.">
-  <title>Sam Brewster | Engineering Portfolio</title>
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Sam Brewster — Mechanical Design, Robotics and Product Development. Engineering projects and medical device industry experience." name="description"/>
+<title>Sam Brewster | Engineering Portfolio</title>
+<style>
     /* Shared visual identity; can be moved to style.css later. */
     :root {
       --graphite:#051E39; --navy:#051E39; --paper:#FAF9F5;
@@ -172,296 +173,288 @@
       html {scroll-behavior:auto}
       * {transition:none!important}
     }
-  </style>
+  
+.paired-categories .category {display:grid;grid-template-rows:auto 1fr}.paired-categories .category-heading{min-height:26px;flex:none}.paired-categories .project-grid{min-height:0}.project-media img{object-fit:contain}.about-photos img{object-fit:cover}.portrait img{object-position:center 35%}@media(min-width:761px){.paired-categories{grid-template-rows:auto 1fr}.paired-categories .category{grid-row:span 2;grid-template-rows:subgrid}}
+</style>
 </head>
 <body id="top">
-  <a class="skip" href="#main">Skip to content</a>
-  <!-- NAVIGATION -->
-  <header>
-    <div class="container nav">
-      <a class="brand" href="index.html" aria-label="SB — Engineering Portfolio"><strong>SB</strong><span>Engineering<br>Portfolio</span></a>
-      <nav aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="professional.html">Professional Experience</a>
-        <a href="#about">About Me</a>
-        <a href="#resume">Resume</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <!-- INTRODUCTION AND PROFESSIONAL HIGHLIGHTS -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <div class="technical-label">Georgia Institute of Technology / Mechanical Engineering</div>
-            <h1 id="hero-title">Sam Brewster</h1>
-            <div class="subtitle">Mechanical Design | Robotics | Product Development</div>
-            <p class="intro">Mechanical engineering student at Georgia Tech with a minor in Biology and an interest in robotics and medical device development. Focused on solving engineering challenges through analytical design, hands-on prototyping and experimental validation.</p>
-            <div class="interests">
-              <div class="technical-label">Primary engineering interests</div>
-              <ul class="interest-list"><li>Mechanical design</li><li>Research and development</li><li>New product development</li><li>Robotics and mechatronics</li><li>Medical devices</li><li>Biomechanics, prosthetics and exoskeletons</li></ul>
-            </div>
-            <div class="hero-buttons">
-              <a class="button" href="#projects">Explore Projects <span aria-hidden="true">→</span></a>
-              <a class="button" href="#experience">Professional Experience <span aria-hidden="true">→</span></a>
-              <a class="button" href="#contact">Contact <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-          <figure class="portrait">
-            <img src="assets/Home-01.png" alt="Professional headshot of Sam Brewster" fetchpriority="high">
-          </figure>
-        </div>
-        <div class="highlights" aria-label="Professional highlights">
-          <div class="stat school"><strong>Georgia Institute of Technology</strong><span>B.S. Mechanical Engineering<br>Minor in Biology</span></div>
-          <div class="stat"><strong>3.86</strong><span>GPA</span></div>
-          <div class="stat"><strong>May 2027</strong><span>Expected graduation</span></div>
-          <div class="stat"><strong>03</strong><span>Medical device internships</span></div>
-        </div>
-      </div>
-    </section>
-    <!-- ENGINEERING PROJECTS: seven homepage cards -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-heading">
-          <div class="technical-label">01 / Engineering Portfolio</div>
-          <h2>Engineering Projects</h2>
-          <p>A collection of engineering projects demonstrating mechanical design, robotics, experimental research, prototyping and engineering analysis. Select a project to explore its technical development in greater detail.</p>
-        </div>
-    <div class="category">
-      <h3 class="category-heading"><span class="technical-label">01 /</span> Mechanical Design &amp; Product Development</h3>
-      <div class="project-grid columns-2">
-        <a class="project-card" href="projects.html#competition-robot">
-          <div class="project-media"><img class="" src="assets/Home-02.png" alt="Autonomous Competition Robot" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <span class="technical-label">ME 2110</span>
-            <h4>Autonomous Competition Robot</h4>
-            <p>Requirements-driven design, fabrication and integration of an autonomous competition robot under strict performance and budget constraints.</p>
-            <div class="tags"><span class="tag">SolidWorks</span><span class="tag">Prototyping</span><span class="tag">Iterative Design</span></div>
-            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a class="project-card" href="projects.html#fan-drivetrain">
-          <div class="project-media"><img class="" src="assets/Home-03.png" alt="Fan Assembly &amp; Drivetrain Design" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <span class="technical-label">ME 3180</span>
-            <h4>Fan Assembly &amp; Drivetrain Design</h4>
-            <p>Mechanical design and analytical verification of structural components, shafts, bearings, and a spur gear drivetrain.</p>
-            <div class="tags"><span class="tag">Machine Design</span><span class="tag">Fatigue Analysis</span><span class="tag">MATLAB</span></div>
-            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-      </div>
-    </div>
-    <div class="category">
-      <h3 class="category-heading"><span class="technical-label">02 /</span> Robotics &amp; Mechatronics</h3>
-      <div class="project-grid columns-3">
-        <a class="project-card" href="projects.html#robotic-manipulation">
-          <div class="project-media"><img class="" src="assets/Home-04.png" alt="Robotic Manipulation &amp; Motion Planning" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <span class="technical-label">ME 4451</span>
-            <h4>Robotic Manipulation &amp; Motion Planning</h4>
-            <p>Kinematic modeling and trajectory generation for serial and parallel robotic manipulators.</p>
-            <div class="tags"><span class="tag">Kinematics</span><span class="tag">MATLAB</span><span class="tag">Motion Planning</span></div>
-            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a class="project-card" href="projects.html#mobile-robotics">
-          <div class="project-media"><img class="" src="assets/Home-05.png" alt="Autonomous Mobile Robot Navigation" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <span class="technical-label">ME 4451</span>
-            <h4>Autonomous Mobile Robot Navigation</h4>
-            <p>ROS-based autonomous navigation integrating odometry, IMU measurements, LiDAR, waypoint control, and obstacle avoidance.</p>
-            <div class="tags"><span class="tag">ROS</span><span class="tag">Lidar</span><span class="tag">Autonomous Systems</span></div>
-            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a class="project-card" href="projects.html#first-robotics">
-          <div class="project-media"><img class="" src="assets/Home-06.png" alt="FIRST Robotics" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <span class="technical-label">Extracurricular</span>
-            <h4>FIRST Robotics</h4>
-            <p>Led competitive robot design, fabrication and system integration, serving as Team Captain, CAD Lead, and Mechanical Lead.</p>
-            <div class="tags"><span class="tag">Mechanical Design</span><span class="tag">Team Leadership</span><span class="tag">System Integration</span></div>
-            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-      </div>
-    </div>
-        <!-- Two one-project categories share a row on desktop. -->
-        <div class="paired-categories">
-    <div class="category">
-      <h3 class="category-heading"><span class="technical-label">03 /</span> Experimental R&amp;D &amp; Validation</h3>
-      <div class="project-grid columns-1">
-        <a class="project-card" href="projects.html#experimental-methods">
-          <div class="project-media"><img class="" src="assets/Home-09.png" alt="Experimental Methods" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <span class="technical-label">ME 3057</span>
-            <h4>Experimental Methods</h4>
-            <p>Requirements-driven experimental design, instrumentation, and system characterization to evaluate mechanical performance, quantify uncertainty, and validate engineering solutions.</p>
-            <div class="tags"><span class="tag">Experimental Design</span><span class="tag">Uncertainty Analysis</span><span class="tag">Verification &amp; Validation</span></div>
-            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-      </div>
-    </div>
-    <div class="category">
-      <h3 class="category-heading"><span class="technical-label">04 /</span> Simulation &amp; Engineering Analysis</h3>
-      <div class="project-grid columns-1">
-        <a class="project-card" href="projects.html#airfoil-cfd">
-          <div class="project-media"><img class="" src="assets/Home-10.png" alt="Airfoil Computational Fluid Dynamics" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <span class="technical-label">ME 3340</span>
-            <h4>Airfoil Computational Fluid Dynamics</h4>
-            <p>Computational analysis of airfoil performance, including pressure and velocity distributions, flow separation, mesh refinement, and validation of lift and drag predictions against experimental data.</p>
-            <div class="tags"><span class="tag">OpenFOAM</span><span class="tag">ParaView</span><span class="tag">CFD</span></div>
-            <span class="card-link">View Project <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-      </div>
-    </div>
-        </div>
-      </div>
-    </section>
-    <!-- PROFESSIONAL EXPERIENCE -->
-    <section id="experience" class="section experience">
-      <div class="container">
-        <div class="section-heading">
-          <div class="technical-label">02 / Industry Experience</div>
-          <h2>Professional Experience</h2>
-          <p>Engineering experience across medical device research and development, product qualification, manufacturing, quality and regulatory affairs.</p>
-        </div>
-        <div class="experience-grid">
-        <a class="experience-card" href="professional.html#teleflex">
-          <span class="technical-label">May–August 2026</span>
-          <h3>Teleflex</h3>
-          <div class="role">R&amp;D Sustaining Engineering Intern</div>
-          <div class="location">Maple Grove, MN</div>
-          <p>Component qualification testing, mechanical reliability investigations, tolerance analysis, and regulatory audit support.</p>
-          <div class="tags"><span class="tag">Qualification Testing</span><span class="tag">Root Cause Analysis</span><span class="tag">Tolerance Analysis</span></div>
-          <span class="card-link">View Experience <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="experience-card" href="professional.html#olympus">
-          <span class="technical-label">May–August 2025</span>
-          <h3>Olympus Corporation</h3>
-          <div class="role">International Regulatory Affairs Intern</div>
-          <div class="location">Westborough, MA</div>
-          <p>Regulatory workflow automation, Excel/VBA development, KCE record remediation, and controlled document change management.</p>
-          <div class="tags"><span class="tag">VBA</span><span class="tag">Agile PLM</span><span class="tag">Change Control</span></div>
-          <span class="card-link">View Experience <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="experience-card" href="professional.html#hologic">
-          <span class="technical-label">May–August 2023</span>
-          <h3>Hologic</h3>
-          <div class="role">R&amp;D Mechanical Engineering Intern</div>
-          <div class="location">Marlborough, MA</div>
-          <p>Mechanical fixture design, diagnostic equipment testing, system troubleshooting, and competitive product analysis.</p>
-          <div class="tags"><span class="tag">Mechanical Design</span><span class="tag">System Troubleshooting</span><span class="tag">Product Testing</span></div>
-          <span class="card-link">View Experience <span aria-hidden="true">→</span></span>
-        </a>
-        </div>
-      </div>
-    </section>
-    <!-- ABOUT ME -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-heading">
-          <div class="technical-label">03 / Background</div>
-          <h2>About Me</h2>
-        </div>
-        <div class="about-grid">
-          <div>
-            <div class="bio">
-              <p>I am pursuing a B.S. in Mechanical Engineering at the Georgia Institute of Technology with a minor in Biology, focusing on human biomechanics.</p>
-              <p>My engineering interests lie at the intersection of mechanical design, robotics, and human physiology. I am particularly interested in developing technologies that improve human capabilities and quality of life, including surgical robotics, prosthetics, and exoskeletons.</p>
-              <p>Through academic engineering projects and three medical device internships, I have developed experience across the engineering development process, from concept generation and analytical design to fabrication, experimental testing, and validation.</p>
-              <p>My long-term goal is to contribute to the research and development of innovative mechanical and robotic systems while continuing my education in robotics.</p>
-            </div>
-            <div class="about-details">
-              <article class="about-card">
-                <h3>Education</h3>
-                <strong>Georgia Institute of Technology</strong>
-                <p>B.S. Mechanical Engineering<br>Minor in Biology</p>
-                <p>Dean’s List (2x) | Faculty Honors (3x)</p>
-              </article>
-              <article class="about-card">
-                <h3>Personal Interests</h3>
-                <ul class="personal-list"><li>Skydiving – USPA A License</li><li>Freediving</li><li>Fitness</li><li>Travel</li></ul>
-              </article>
-              <article class="about-card leadership">
-                <h3>Leadership &amp; Extracurricular Activities</h3>
-                <div class="entry"><strong>Tau Kappa Epsilon — House Manager</strong><p>Management of a seven-figure residential property</p></div>
-                <div class="entry"><strong>FIRST Robotics — Team Captain, CAD Lead, Mechanical Lead</strong><p>Competitive robotics, mechanical design, and team leadership</p></div>
-              </article>
-            </div>
-          </div>
-        <div class="about-photos">
-            <figure>
-                <img src="assets/Home-08.png"
-                     alt="Georgia Tech Campus"
-                     loading="lazy">
-                <figcaption>Georgia Tech Campus</figcaption>
-            </figure>
-        
-            <figure class="skydiving">
-                <img src="assets/Home-07.png"
-                     alt="Skydiving — USPA A License"
-                     loading="lazy">
-                <figcaption>Skydiving — USPA A License</figcaption>
-            </figure>
-        </div>
-        </div>
-      </div>
-    </section>
-    <!-- RESUME -->
-    <section id="resume" class="section resume-section">
-      <div class="container">
-        <div class="section-heading">
-          <div class="technical-label">04 / Resume</div>
-          <h2>Resume</h2>
-        </div>
-        <div class="resume-card">
-          <div class="resume-top">
-            <div><h3>General Engineering Resume</h3><p>December 2026 · PDF</p></div>
-            <div class="resume-actions">
-              <a class="button" href="assets/Samuel-Brewster-Resume-Dec2026.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
-              <a class="button" href="assets/Samuel-Brewster-Resume-Dec2026.pdf" download>Download Resume ↓</a>
-            </div>
-          </div>
-          <details>
-            <summary>Preview Resume</summary>
-            <iframe class="pdf-frame" src="assets/Samuel-Brewster-Resume-Dec2026.pdf" title="General engineering resume PDF preview" loading="lazy"></iframe>
-            <p class="preview-fallback">If the embedded preview is unavailable on your device, <a href="assets/Samuel-Brewster-Resume-Dec2026.pdf" target="_blank" rel="noopener">open the PDF directly</a>.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-    <!-- CONTACT -->
-    <section id="contact" class="section contact">
-      <div class="container">
-        <div class="section-heading">
-          <div class="technical-label">05 / Contact</div>
-          <h2>Contact</h2>
-        </div>
-        <div class="contact-links">
-          <a class="contact-item" href="mailto:sdbrewster23@gmail.com"><span>Professional Email</span><strong>sdbrewster23@gmail.com ↗</strong></a>
-          <a class="contact-item" href="https://www.linkedin.com/in/sdbrewster23" target="_blank" rel="noopener"><span>LinkedIn</span><strong>www.linkedin.com/in/sdbrewster23 ↗</strong></a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="container footer-row">
-      <span>© 2026 Sam Brewster · Engineering Portfolio</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="professional.html">Professional</a>
-        <a href="#top">Back to Top ↑</a>
-      </div>
-    </div>
-  </footer>
+<a class="skip" href="#main">Skip to content</a>
+<!-- NAVIGATION -->
+<header>
+<div class="container nav">
+<a aria-label="SB — Engineering Portfolio" class="brand" href="index.html"><strong>SB</strong><span>Engineering<br/>Portfolio</span></a>
+<nav aria-label="Main navigation">
+<a aria-current="page" href="index.html">Home</a>
+<a href="projects.html">Projects</a>
+<a href="professional.html">Professional Experience</a>
+<a href="#about">About Me</a>
+<a href="#resume">Resume</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<!-- INTRODUCTION AND PROFESSIONAL HIGHLIGHTS -->
+<section aria-labelledby="hero-title" class="hero">
+<div class="container">
+<div class="hero-grid">
+<div>
+<div class="technical-label">Georgia Institute of Technology / Mechanical Engineering</div>
+<h1 id="hero-title">Sam Brewster</h1>
+<div class="subtitle">Mechanical Design • Robotics • NPD</div>
+<p class="intro">Georgia Tech ME student with a Biology minor and interests in robotics and medical device R&amp;D. Focused on analytical design, prototyping and experimental validation.</p>
+<div class="interests">
+<div class="technical-label">Primary engineering interests</div>
+<ul class="interest-list"><li>Mechanical Design</li><li>R&amp;D</li><li>NPD</li><li>Robotics &amp; Mechatronics</li><li>Medical Devices</li><li>Biomechanics, Prosthetics &amp; Exoskeletons</li></ul>
+</div>
+<div class="hero-buttons">
+<a class="button" href="#projects">Explore Projects <span aria-hidden="true">→</span></a>
+<a class="button" href="#experience">Professional Experience <span aria-hidden="true">→</span></a>
+<a class="button" href="#contact">Contact <span aria-hidden="true">→</span></a>
+</div>
+</div>
+<figure class="portrait">
+<img alt="Professional headshot of Sam Brewster" fetchpriority="high" src="assets/Home-01.png"/>
+</figure>
+</div>
+<div aria-label="Professional highlights" class="highlights">
+<div class="stat school"><strong>Georgia Institute of Technology</strong><span>B.S. Mechanical Engineering<br/>Minor in Biology</span></div>
+<div class="stat"><strong>3.86</strong><span>GPA</span></div>
+<div class="stat"><strong>May 2027</strong><span>Expected graduation</span></div>
+<div class="stat"><strong>03</strong><span>Medical device internships</span></div>
+</div>
+</div>
+</section>
+<!-- ENGINEERING PROJECTS: seven homepage cards -->
+<section class="section" id="projects">
+<div class="container">
+<div class="section-heading">
+<div class="technical-label">01 / Engineering Portfolio</div>
+<h2>Engineering Projects</h2>
+<p>Select a project to explore its objectives, challenges and results.</p>
+</div>
+<div class="category">
+<h3 class="category-heading"><span class="technical-label">01 /</span> Mechanical Design &amp; Product Development</h3>
+<div class="project-grid columns-2">
+<a class="project-card" href="projects.html#competition-robot">
+<div class="project-media"><img alt="Autonomous Competition Robot — conceptual illustration" class="" decoding="async" loading="lazy" src="assets/Home-02.png"/></div>
+<div class="card-body">
+<span class="technical-label">ME 2110</span>
+<h4>Autonomous Competition Robot</h4>
+<p>Design, fabrication and integration of an autonomous robot under performance and budget constraints.</p>
+<div class="tags"><span class="tag">SolidWorks</span><span class="tag">Prototyping</span><span class="tag">Iterative Design</span></div>
+<span class="card-link">View Project <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="project-card" href="projects.html#fan-drivetrain">
+<div class="project-media"><img alt="Fan Assembly &amp; Drivetrain Design — conceptual illustration" class="" decoding="async" loading="lazy" src="assets/Home-03.png"/></div>
+<div class="card-body">
+<span class="technical-label">ME 3180</span>
+<h4>Fan Assembly &amp; Drivetrain Design</h4>
+<p>Structural, shaft, bearing and spur gear design with analytical verification.</p>
+<div class="tags"><span class="tag">Machine Design</span><span class="tag">Fatigue Analysis</span><span class="tag">MATLAB</span></div>
+<span class="card-link">View Project <span aria-hidden="true">→</span></span>
+</div>
+</a>
+</div>
+</div>
+<div class="category">
+<h3 class="category-heading"><span class="technical-label">02 /</span> Robotics &amp; Mechatronics</h3>
+<div class="project-grid columns-3">
+<a class="project-card" href="projects.html#robotic-manipulation">
+<div class="project-media"><img alt="Robotic Manipulation &amp; Motion Planning — conceptual illustration" class="" decoding="async" loading="lazy" src="assets/Home-04.png"/></div>
+<div class="card-body">
+<span class="technical-label">ME 4451</span>
+<h4>Robotic Manipulation &amp; Motion Planning</h4>
+<p>Kinematic modeling and trajectory generation for serial and parallel manipulators.</p>
+<div class="tags"><span class="tag">Kinematics</span><span class="tag">MATLAB</span><span class="tag">Motion Planning</span></div>
+<span class="card-link">View Project <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="project-card" href="projects.html#mobile-robotics">
+<div class="project-media"><img alt="Autonomous Mobile Robot Navigation — conceptual illustration" class="" decoding="async" loading="lazy" src="assets/Home-05.png"/></div>
+<div class="card-body">
+<span class="technical-label">ME 4451</span>
+<h4>Autonomous Mobile Robot Navigation</h4>
+<p>ROS-based waypoint control, sensor integration and obstacle avoidance.</p>
+<div class="tags"><span class="tag">ROS</span><span class="tag">LiDAR</span><span class="tag">Autonomous Systems</span></div>
+<span class="card-link">View Project <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="project-card" href="projects.html#first-robotics">
+<div class="project-media"><img alt="FIRST Robotics — conceptual illustration" class="" decoding="async" loading="lazy" src="assets/Home-06.png"/></div>
+<div class="card-body">
+<span class="technical-label">Extracurricular</span>
+<h4>FIRST Robotics</h4>
+<p>Competitive robot design and integration; Team Captain, CAD Lead, Mechanical Lead.</p>
+<div class="tags"><span class="tag">CAD</span><span class="tag">Leadership</span><span class="tag">Integration</span></div>
+<span class="card-link">View Project <span aria-hidden="true">→</span></span>
+</div>
+</a>
+</div>
+</div>
+<!-- Two one-project categories share a row on desktop. -->
+<div class="paired-categories">
+<div class="category">
+<h3 class="category-heading"><span class="technical-label">03 /</span> Experimental R&amp;D &amp; Validation</h3>
+<div class="project-grid columns-1">
+<a class="project-card" href="projects.html#experimental-methods">
+<div class="project-media"><img alt="Experimental Methods — conceptual illustration" class="" decoding="async" loading="lazy" src="assets/Home-07.png"/></div>
+<div class="card-body">
+<span class="technical-label">ME 3057</span>
+<h4>Experimental Methods</h4>
+<p>Instrumentation, uncertainty analysis and experimental validation across six studies.</p>
+<div class="tags"><span class="tag">Experimental Design</span><span class="tag">Uncertainty</span><span class="tag">V&amp;V</span></div>
+<span class="card-link">View Project <span aria-hidden="true">→</span></span>
+</div>
+</a>
+</div>
+</div>
+<div class="category">
+<h3 class="category-heading"><span class="technical-label">04 /</span> Simulation &amp; Engineering Analysis</h3>
+<div class="project-grid columns-1">
+<a class="project-card" href="projects.html#airfoil-cfd">
+<div class="project-media"><img alt="Airfoil Computational Fluid Dynamics — conceptual illustration" class="" decoding="async" loading="lazy" src="assets/Home-08.png"/></div>
+<div class="card-body">
+<span class="technical-label">ME 3340</span>
+<h4>Airfoil Computational Fluid Dynamics</h4>
+<p>Airfoil flow characterization, mesh refinement, and comparison of lift and drag with experimental data.</p>
+<div class="tags"><span class="tag">OpenFOAM</span><span class="tag">ParaView</span><span class="tag">CFD</span></div>
+<span class="card-link">View Project <span aria-hidden="true">→</span></span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PROFESSIONAL EXPERIENCE -->
+<section class="section experience" id="experience">
+<div class="container">
+<div class="section-heading">
+<div class="technical-label">02 / Industry Experience</div>
+<h2>Professional Experience</h2>
+<p>Medical device R&amp;D, qualification, manufacturing support, quality and regulatory affairs.</p>
+</div>
+<div class="experience-grid">
+<a class="experience-card" href="professional.html#teleflex">
+<span class="technical-label">May–Aug 2026</span>
+<h3>Teleflex</h3>
+<div class="role">R&amp;D Sustaining Engineering Intern</div>
+<div class="location">Maple Grove, MN</div>
+<p>Component qualification, mechanical reliability investigations, tolerance analysis and audit support.</p>
+<div class="tags"><span class="tag">Qualification Testing</span><span class="tag">RCA</span><span class="tag">Tolerance Analysis</span></div>
+<span class="card-link">View Experience <span aria-hidden="true">→</span></span>
+</a>
+<a class="experience-card" href="professional.html#olympus">
+<span class="technical-label">May–Aug 2025</span>
+<h3>Olympus Corporation</h3>
+<div class="role">International Regulatory Affairs Intern</div>
+<div class="location">Westborough, MA</div>
+<p>Regulatory workflow automation, Excel/VBA, KCE remediation and controlled document changes.</p>
+<div class="tags"><span class="tag">VBA</span><span class="tag">Agile PLM</span><span class="tag">Change Control</span></div>
+<span class="card-link">View Experience <span aria-hidden="true">→</span></span>
+</a>
+<a class="experience-card" href="professional.html#hologic">
+<span class="technical-label">May–Aug 2023</span>
+<h3>Hologic</h3>
+<div class="role">R&amp;D Mechanical Engineering Intern</div>
+<div class="location">Marlborough, MA</div>
+<p>Mechanical fixture design, diagnostic equipment testing, troubleshooting and competitive analysis.</p>
+<div class="tags"><span class="tag">Mechanical Design</span><span class="tag">Troubleshooting</span><span class="tag">Product Testing</span></div>
+<span class="card-link">View Experience <span aria-hidden="true">→</span></span>
+</a>
+</div>
+</div>
+</section>
+<!-- ABOUT ME -->
+<section class="section" id="about">
+<div class="container">
+<div class="section-heading">
+<div class="technical-label">03 / Background</div>
+<h2>About Me</h2>
+</div>
+<div class="about-grid">
+<div>
+<div class="bio"><p>My interests lie at the intersection of mechanical design, robotics and human biomechanics, particularly surgical robotics, prosthetics and exoskeletons. I aim to contribute to mechanical R&amp;D and NPD while continuing my education in robotics.</p></div>
+<div class="about-details">
+<article class="about-card">
+<h3>Education</h3>
+<strong>Georgia Institute of Technology</strong>
+<p>B.S. Mechanical Engineering<br/>Minor in Biology</p>
+<p>Dean’s List (2x) | Faculty Honors (3x)</p>
+</article>
+<article class="about-card">
+<h3>Personal Interests</h3>
+<ul class="personal-list"><li>Skydiving – USPA A License</li><li>Freediving</li><li>Fitness</li><li>Travel</li></ul>
+</article>
+<article class="about-card leadership">
+<h3>Leadership &amp; Extracurricular Activities</h3>
+<div class="entry"><strong>Tau Kappa Epsilon — House Manager</strong><p>Management of a seven-figure residential property</p></div>
+<div class="entry"><strong>FIRST Robotics — Team Captain, CAD Lead, Mechanical Lead</strong><p>Competitive robotics, mechanical design, and team leadership</p></div>
+</article>
+</div>
+</div>
+<div class="about-photos">
+<figure>
+<img alt="Georgia Tech Campus" loading="lazy" src="assets/Home-09.png"/>
+<figcaption>Georgia Tech Campus</figcaption>
+</figure>
+<figure class="skydiving">
+<img alt="Skydiving — USPA A License" loading="lazy" src="assets/Home-10.png"/>
+<figcaption>Skydiving — USPA A License</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<!-- RESUME -->
+<section class="section resume-section" id="resume">
+<div class="container">
+<div class="section-heading">
+<div class="technical-label">04 / Resume</div>
+<h2>Resume</h2>
+</div>
+<div class="resume-card">
+<div class="resume-top">
+<div><h3>General Engineering Resume</h3><p>December 2026 · PDF</p></div>
+<div class="resume-actions">
+<a class="button" href="assets/Samuel-Brewster-Resume-Dec2026.pdf" rel="noopener" target="_blank">Open PDF ↗</a>
+<a class="button" download="" href="assets/Samuel-Brewster-Resume-Dec2026.pdf">Download Resume ↓</a>
+</div>
+</div>
+<details>
+<summary>Preview Resume</summary>
+<iframe class="pdf-frame" loading="lazy" src="assets/Samuel-Brewster-Resume-Dec2026.pdf" title="General engineering resume PDF preview"></iframe>
+<p class="preview-fallback">If the embedded preview is unavailable on your device, <a href="assets/Samuel-Brewster-Resume-Dec2026.pdf" rel="noopener" target="_blank">open the PDF directly</a>.</p>
+</details>
+</div>
+</div>
+</section>
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+<div class="container">
+<div class="section-heading">
+<div class="technical-label">05 / Contact</div>
+<h2>Contact</h2>
+</div>
+<div class="contact-links">
+<a class="contact-item" href="mailto:sdbrewster23@gmail.com"><span>Professional Email</span><strong>sdbrewster23@gmail.com ↗</strong></a>
+<a class="contact-item" href="https://www.linkedin.com/in/sdbrewster23" rel="noopener" target="_blank"><span>LinkedIn</span><strong>www.linkedin.com/in/sdbrewster23 ↗</strong></a>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container footer-row">
+<span>© 2026 Sam Brewster · Engineering Portfolio</span>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="projects.html">Projects</a>
+<a href="professional.html">Professional</a>
+<a href="#top">Back to Top ↑</a>
+</div>
+</div>
+</footer>
 </body>
 </html>
