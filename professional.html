@@ -69,6 +69,12 @@ footer{background:var(--navy);color:var(--muted-light);padding:27px 0;border-top
 @media(max-width:760px){html{scroll-padding-top:20px}header{position:relative}.container{width:calc(100% - 36px)}nav{gap:12px 16px}nav a{font-size:13px}.hero{padding:43px 0 35px}.band{padding:13px 0}.group-body{padding:18px 0 28px}.contribution summary,.contribution-content{padding:18px}.contribution summary h3{font-size:21px}.directory{grid-template-columns:1fr}.closing-links .button{flex:1;min-width:150px}}
 @media(max-width:510px){.closing-links .button{width:100%;flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Action and result bullet lists */
+.detail-text .detail-list{margin:0;padding-left:20px;color:var(--muted);font-size:15px;line-height:1.6;list-style-type:disc}
+.detail-text .detail-list li+li{margin-top:5px}
+.detail-text .detail-list li::marker{color:var(--dark-gold)}
+.result .detail-list{color:var(--navy)}
 </style>
 </head>
 
@@ -96,9 +102,19 @@ footer{background:var(--navy);color:var(--muted-light);padding:27px 0;border-top
 
 <div class="contribution-content"><div class="detail-text">
 <h4>Situation / Task</h4><p>Identify a replacement component without compromising device performance, manufacturing compatibility or usability.</p>
-<h4>Action</h4><p>Developed four-phase qualification framework for early screening and progressive system complexity. Executed dimensional, tensile, elongation, durability and subassembly tests; analyzed baseline/specification comparisons and authored technical reports. Initiated manufacturing evaluation with operator survey; planned clinical assessment.</p>
+<h4>Actions</h4>
+<ul class="detail-list">
+  <li>Developed a four-phase qualification framework for early screening and progressive system complexity.</li>
+  <li>Executed dimensional, tensile, elongation, durability and subassembly tests.</li>
+  <li>Compared results against baseline performance and specifications; authored technical reports.</li>
+  <li>Initiated manufacturing evaluation with an operator survey and planned clinical assessment.</li>
+</ul>
 <div class="result">
-<h4>Result</h4><p>Supported candidate down-selection and continued supplier qualification; clinical evaluation remained pending.</p></div></div></div>
+<h4>Results</h4>
+<ul class="detail-list">
+  <li>Supported candidate down-selection and continued supplier qualification.</li>
+  <li>Clinical evaluation remained pending.</li>
+</ul></div></div></div>
 </details>
 
 <details class="contribution">
@@ -106,9 +122,19 @@ footer{background:var(--navy);color:var(--muted-light);padding:27px 0;border-top
 
 <div class="contribution-content"><div class="detail-text">
 <h4>Situation / Task</h4><p>Investigate mechanical connection failures and improve reliability.</p>
-<h4>Action</h4><p>Used burst-pressure/leak testing, disassembly and microscopy for RCA. Designed 11 side-barb geometries in SolidWorks with quick-connect fixtures to isolate the feature. Separately tested geometry and attachment-process alternatives for burst pressure and tensile pull-off strength; combined and retested best candidates. Tested overmold and coil termination alternatives.</p>
+<h4>Actions</h4>
+<ul class="detail-list">
+  <li>Conducted burst-pressure and leak testing, disassembly and microscopy for RCA.</li>
+  <li>Designed 11 side-barb geometries in SolidWorks with quick-connect fixtures to isolate the feature.</li>
+  <li>Independently evaluated geometry and attachment-process alternatives through burst-pressure and tensile pull-off testing.</li>
+  <li>Combined and retested the best candidates.</li>
+  <li>Tested overmold and coil termination alternatives.</li>
+</ul>
 <div class="result">
-<h4>Result</h4><p>Combined design and process increased connection performance from below specification to substantially exceeding requirements in testing.</p></div></div></div>
+<h4>Results</h4>
+<ul class="detail-list">
+  <li>Combined design and process increased connection performance from below specification to substantially exceeding requirements in testing.</li>
+</ul></div></div></div>
 </details>
 
 <details class="contribution">
@@ -116,9 +142,17 @@ footer{background:var(--navy);color:var(--muted-light);padding:27px 0;border-top
 
 <div class="contribution-content"><div class="detail-text">
 <h4>Situation / Task</h4><p>Time-critical dimensional nonconformance placed production on hold.</p>
-<h4>Action</h4><p>Calculated tolerance stack-up to establish functional limits; coordinated regulatory review, drawing redlines and revised supplier requirements. Supported longer-term tooling and injection molding parameter investigations.</p>
+<h4>Actions</h4>
+<ul class="detail-list">
+  <li>Calculated tolerance stack-up to establish functional limits.</li>
+  <li>Coordinated regulatory review, drawing redlines and revised supplier requirements.</li>
+  <li>Supported longer-term tooling and injection molding parameter investigations.</li>
+</ul>
 <div class="result">
-<h4>Result</h4><p>Helped release the production hold and restore manufacturing continuity.</p></div></div></div>
+<h4>Results</h4>
+<ul class="detail-list">
+  <li>Helped release the production hold and restore manufacturing continuity.</li>
+</ul></div></div></div>
 </details>
 
 <details class="contribution">
@@ -126,9 +160,17 @@ footer{background:var(--navy);color:var(--muted-light);padding:27px 0;border-top
 
 <div class="contribution-content"><div class="detail-text">
 <h4>Situation / Task</h4><p>Three-day BSI surveillance audit.</p>
-<h4>Action</h4><p>Retrieved controlled design, manufacturing and quality records across QMS platforms; observed auditor review.</p>
+<h4>Actions</h4>
+<ul class="detail-list">
+  <li>Retrieved controlled design, manufacturing and quality records across QMS platforms.</li>
+  <li>Observed auditor review.</li>
+</ul>
 <div class="result">
-<h4>Result</h4><p>Supported document retrieval and gained practical experience in traceability and regulatory expectations.</p></div></div></div>
+<h4>Results</h4>
+<ul class="detail-list">
+  <li>Supported audit document retrieval.</li>
+  <li>Gained practical experience in traceability and regulatory expectations.</li>
+</ul></div></div></div>
 </details>
 </div>
 </section>
@@ -139,9 +181,18 @@ footer{background:var(--navy);color:var(--muted-light);padding:27px 0;border-top
 
 <div class="contribution-content"><div class="detail-text">
 <h4>Situation / Task</h4><p>Manual review of large regulatory datasets made discrepancies difficult to identify.</p>
-<h4>Action</h4><p>Defined workflow and UI requirements; developed Excel/VBA tool for import, filtering, sorting, discrepancy identification, editing and export. Integrated shared-file workflow; wrote user and technical documentation.</p>
+<h4>Actions</h4>
+<ul class="detail-list">
+  <li>Defined workflow and UI requirements.</li>
+  <li>Developed an Excel/VBA tool for import, filtering, sorting, discrepancy identification, editing and export.</li>
+  <li>Integrated a shared-file workflow.</li>
+  <li>Authored user and technical documentation.</li>
+</ul>
 <div class="result">
-<h4>Result</h4><p>Delivered a documented tool adopted initially by RA personnel to streamline data review.</p></div></div></div>
+<h4>Results</h4>
+<ul class="detail-list">
+  <li>Delivered a documented tool adopted initially by RA personnel to streamline data review.</li>
+</ul></div></div></div>
 </details>
 
 <details class="contribution">
@@ -149,9 +200,16 @@ footer{background:var(--navy);color:var(--muted-light);padding:27px 0;border-top
 
 <div class="contribution-content"><div class="detail-text">
 <h4>Situation / Task</h4><p>Regulatory records required verification and remediation.</p>
-<h4>Action</h4><p>Reviewed duplicates, contingency flags and inactive items; coordinated facility verification and KCE updates.</p>
+<h4>Actions</h4>
+<ul class="detail-list">
+  <li>Reviewed duplicates, contingency flags and inactive items.</li>
+  <li>Coordinated facility verification and KCE updates.</li>
+</ul>
 <div class="result">
-<h4>Result</h4><p>Supported correction and consistency of regulatory records.</p></div></div></div>
+<h4>Results</h4>
+<ul class="detail-list">
+  <li>Supported correction and consistency of regulatory records.</li>
+</ul></div></div></div>
 </details>
 
 <details class="contribution">
@@ -159,9 +217,16 @@ footer{background:var(--navy);color:var(--muted-light);padding:27px 0;border-top
 
 <div class="contribution-content"><div class="detail-text">
 <h4>Situation / Task</h4><p>Controlled documentation required updates.</p>
-<h4>Action</h4><p>Processed change orders in Agile PLM; supported SOP and WI revisions.</p>
+<h4>Actions</h4>
+<ul class="detail-list">
+  <li>Processed change orders in Agile PLM.</li>
+  <li>Supported SOP and WI revisions.</li>
+</ul>
 <div class="result">
-<h4>Result</h4><p>Supported controlled updates and document traceability.</p></div></div></div>
+<h4>Results</h4>
+<ul class="detail-list">
+  <li>Supported controlled updates and document traceability.</li>
+</ul></div></div></div>
 </details>
 </div>
 </section>
@@ -172,9 +237,15 @@ footer{background:var(--navy);color:var(--muted-light);padding:27px 0;border-top
 
 <div class="contribution-content"><div class="detail-text">
 <h4>Situation / Task</h4><p>Improve camera positioning for diagnostic equipment troubleshooting.</p>
-<h4>Action</h4><p>Designed adjustable mounting assembly around existing geometry, mounting constraints and camera positioning requirements.</p>
+<h4>Actions</h4>
+<ul class="detail-list">
+  <li>Designed an adjustable mounting assembly around existing geometry, mounting constraints and camera positioning requirements.</li>
+</ul>
 <div class="result">
-<h4>Result</h4><p>Enabled camera repositioning for observation and troubleshooting.</p></div></div></div>
+<h4>Results</h4>
+<ul class="detail-list">
+  <li>Enabled camera repositioning for observation and troubleshooting.</li>
+</ul></div></div></div>
 </details>
 
 <details class="contribution">
@@ -182,9 +253,16 @@ footer{background:var(--navy);color:var(--muted-light);padding:27px 0;border-top
 
 <div class="contribution-content"><div class="detail-text">
 <h4>Situation / Task</h4><p>Investigate diagnostic equipment malfunctions.</p>
-<h4>Action</h4><p>Examined hardware operation and failure conditions; conducted QA testing with engineering personnel.</p>
+<h4>Actions</h4>
+<ul class="detail-list">
+  <li>Examined hardware operation and failure conditions.</li>
+  <li>Conducted QA testing with engineering personnel.</li>
+</ul>
 <div class="result">
-<h4>Result</h4><p>Supported identification and evaluation of operational issues.</p></div></div></div>
+<h4>Results</h4>
+<ul class="detail-list">
+  <li>Supported identification and evaluation of operational issues.</li>
+</ul></div></div></div>
 </details>
 
 <details class="contribution">
@@ -192,9 +270,15 @@ footer{background:var(--navy);color:var(--muted-light);padding:27px 0;border-top
 
 <div class="contribution-content"><div class="detail-text">
 <h4>Situation / Task</h4><p>Evaluate alternative diagnostic technologies.</p>
-<h4>Action</h4><p>Reviewed competing products and design characteristics.</p>
+<h4>Actions</h4>
+<ul class="detail-list">
+  <li>Reviewed competing products and design characteristics.</li>
+</ul>
 <div class="result">
-<h4>Result</h4><p>Supported comparative product assessments.</p></div></div></div>
+<h4>Results</h4>
+<ul class="detail-list">
+  <li>Supported comparative product assessments.</li>
+</ul></div></div></div>
 </details>
 </div>
 </section>
