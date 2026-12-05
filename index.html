@@ -8,22 +8,22 @@
   <style>
     /* Shared visual identity; can be moved to style.css later. */
     :root {
-      --graphite:#101820; --navy:#1C2B39; --paper:#F4F6F8;
-      --steel:#64748B; --cyan:#36B8C9; --dark-cyan:#206E79;
-      --white:#FFFFFF; --line:#DCE2E8; --muted-light:#B5C2CE;
+      --graphite:#051E39; --navy:#051E39; --paper:#FAF9F5;
+      --steel:#64748B; --gold:#B39051; --dark-gold:#765A2C;
+      --white:#FFFFFF; --line:#E2DCCF; --muted-light:#B5C2CE;
       --mono:Consolas,"Courier New",monospace;
     }
     * {box-sizing:border-box}
     html {scroll-behavior:smooth;scroll-padding-top:110px}
     body {margin:0;background:var(--paper);color:var(--graphite);font:16px/1.65 "Segoe UI",Arial,sans-serif}
     a {color:inherit;text-decoration:none}
-    a:focus-visible,summary:focus-visible {outline:3px solid var(--cyan);outline-offset:4px}
+    a:focus-visible,summary:focus-visible {outline:3px solid var(--gold);outline-offset:4px}
     img {display:block;max-width:100%}
     h1,h2,h3,h4,p,figure {margin:0}
     h1,h2,h3,h4 {line-height:1.2}
     p {color:#526174}
     .container {width:min(1200px,calc(100% - 64px));margin:auto}
-    .technical-label {font:600 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dark-cyan)}
+    .technical-label {font:600 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dark-gold)}
     .section {padding:76px 0}
     .section-heading {max-width:800px;margin-bottom:32px}
     .section-heading h2 {font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;margin:10px 0 14px}
@@ -31,18 +31,18 @@
     .skip {position:absolute;left:12px;top:-100px;background:white;padding:12px;z-index:200}
     .skip:focus {top:12px}
     /* Navigation */
-    header {position:sticky;top:0;z-index:100;background:var(--graphite);color:white;border-bottom:1px solid #344452}
+    header {position:sticky;top:0;z-index:100;background:var(--graphite);color:white;border-bottom:1px solid #52627A}
     .nav {display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
     .brand {display:flex;align-items:center;gap:12px;white-space:nowrap}
-    .brand strong {color:var(--cyan);font-size:29px;letter-spacing:-.06em}
+    .brand strong {color:var(--gold);font-size:29px;letter-spacing:-.06em}
     .brand span {font:600 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted-light)}
     nav {display:flex;flex-wrap:wrap;gap:22px;align-items:center}
     nav a {font-size:14px;color:#D2DBE3}
-    nav a:hover,nav a[aria-current] {color:var(--cyan)}
+    nav a:hover,nav a[aria-current] {color:#DEBD88}
     /* Hero and professional highlights */
     .hero {background-color:var(--graphite);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:40px 40px;color:white}
     .hero-grid {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:60px;align-items:center;padding:78px 0 56px}
-    .hero .technical-label,.contact .technical-label {color:var(--cyan)}
+    .hero .technical-label,.contact .technical-label {color:#DEBD88}
     .hero h1 {font-size:clamp(48px,7vw,88px);letter-spacing:-.055em;margin:13px 0 17px}
     .subtitle {font-size:clamp(19px,2.4vw,26px);font-weight:600;color:#E0E8EF;line-height:1.4;margin-bottom:20px}
     .hero p,.contact p {color:var(--muted-light)}
@@ -52,15 +52,15 @@
     .portrait figcaption {font:11px/1.5 var(--mono);letter-spacing:.08em;color:var(--muted-light);text-align:center;margin-top:12px}
     .interests {margin-top:25px}
     .interest-list {display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:9px 0 0}
-    .interest-list li {font-size:12px;border:1px solid #3B4B5B;border-radius:4px;padding:4px 9px;color:#D5DFE7}
+    .interest-list li {font-size:12px;border:1px solid #52627A;border-radius:4px;padding:4px 9px;color:#D5DFE7}
     .hero-buttons {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:27px}
-    .button {display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 17px;border:1px solid var(--dark-cyan);border-radius:5px;font-size:14px;font-weight:600;text-align:center;transition:background .18s,color .18s,transform .18s}
-    .hero .button,.contact .button {border-color:var(--cyan);color:var(--cyan);background:transparent}
-    .button:hover {transform:translateY(-2px);background:var(--dark-cyan);color:white}
-    .hero .button:hover,.contact .button:hover {background:var(--cyan);color:var(--graphite)}
+    .button {display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 17px;border:1px solid var(--dark-gold);border-radius:5px;font-size:14px;font-weight:600;text-align:center;transition:background .18s,color .18s,transform .18s}
+    .hero .button,.contact .button {border-color:var(--gold);color:#DEBD88;background:transparent}
+    .button:hover {transform:translateY(-2px);background:var(--dark-gold);color:white}
+    .hero .button:hover,.contact .button:hover {background:var(--gold);color:var(--graphite)}
     .hero-buttons .button {padding:12px 8px;min-height:52px;line-height:1.35}
-    .highlights {display:grid;grid-template-columns:1.65fr .75fr 1fr 1.1fr;border-top:1px solid #344452;padding:30px 0 38px;gap:0}
-    .stat {padding:0 22px;border-left:1px solid #344452;min-width:0}
+    .highlights {display:grid;grid-template-columns:1.65fr .75fr 1fr 1.1fr;border-top:1px solid #52627A;padding:30px 0 38px;gap:0}
+    .stat {padding:0 22px;border-left:1px solid #52627A;min-width:0}
     .stat:first-child {border-left:0;padding-left:0}
     .stat strong {display:block;font-size:clamp(22px,2.8vw,34px);line-height:1.2;letter-spacing:-.025em}
     .stat span {display:block;color:var(--muted-light);font-size:13px;margin-top:6px}
@@ -78,17 +78,17 @@
     .paired-categories .category-heading {flex:1;align-items:flex-start}
     .paired-categories .project-grid {flex:1}
     .project-card,.experience-card {display:flex;flex-direction:column;min-width:0;background:white;border:1px solid var(--line);border-radius:7px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
-    .project-card:hover,.experience-card:hover {transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 12px 28px #10182012}
-    .project-media {aspect-ratio:16/10;background:#071B33;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .project-card:hover,.experience-card:hover {transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 28px #051E3912}
+    .project-media {aspect-ratio:16/10;background:#041834;overflow:hidden;display:flex;align-items:center;justify-content:center}
     .project-media img {width:100%;height:100%;object-fit:contain}
     .card-body {display:flex;flex-direction:column;flex:1;padding:23px}
     .card-body h4 {font-size:21px;letter-spacing:-.02em;margin:8px 0 12px}
     .card-body p,.experience-card p {font-size:15px;line-height:1.65;margin-bottom:20px}
     .tags {display:flex;flex-wrap:wrap;gap:6px;margin-bottom:19px}
-    .tag {background:#EAF0F4;color:#435365;font:11px/1.5 var(--mono);padding:5px 8px;border-radius:3px}
-    .card-link {display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:13px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--dark-cyan)}
-    .experience {background:#E9EEF2;border-block:1px solid var(--line)}
-    .experience-card {border-top:4px solid var(--cyan);padding:25px}
+    .tag {background:#F2EBDC;color:#435365;font:11px/1.5 var(--mono);padding:5px 8px;border-radius:3px}
+    .card-link {display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:13px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--dark-gold)}
+    .experience {background:#F3EFE4;border-block:1px solid var(--line)}
+    .experience-card {border-top:4px solid var(--gold);padding:25px}
     .experience-card h3 {font-size:28px;letter-spacing:-.035em;margin:13px 0 12px}
     .role {font-weight:600;font-size:16px;line-height:1.4}
     .location {font-size:13px;color:var(--steel);margin:7px 0 17px}
@@ -102,7 +102,7 @@
     figcaption {padding:9px 14px;color:var(--steel);font-size:13px}
     .portrait figcaption {padding:0}
     .about-details {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:25px}
-    .about-card {background:white;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:5px;padding:20px;min-width:0}
+    .about-card {background:white;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:5px;padding:20px;min-width:0}
     .about-card h3 {font-size:18px;margin-bottom:12px}
     .about-card p {font-size:14px;margin-top:5px}
     .about-card .entry {margin-top:14px}
@@ -117,19 +117,19 @@
     .resume-top h3 {font-size:21px;margin:3px 0 5px}
     .resume-actions {display:flex;gap:10px;flex-wrap:wrap}
     .resume-card details {margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
-    .resume-card summary {cursor:pointer;font-weight:600;color:var(--dark-cyan);width:fit-content}
+    .resume-card summary {cursor:pointer;font-weight:600;color:var(--dark-gold);width:fit-content}
     .pdf-frame {display:block;width:100%;height:660px;border:1px solid var(--line);margin-top:14px;background:white;border-radius:4px}
     .preview-fallback {font-size:13px;margin-top:9px}
-    .preview-fallback a {color:var(--dark-cyan);text-decoration:underline}
+    .preview-fallback a {color:var(--dark-gold);text-decoration:underline}
     .contact {background:var(--navy);color:white}
     .contact-links {display:flex;gap:14px;flex-wrap:wrap}
     .contact-item {display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:16px 20px;min-width:260px;max-width:100%;border:1px solid #52687A;border-radius:5px;color:white;overflow-wrap:anywhere}
-    .contact-item:hover {border-color:var(--cyan);color:var(--cyan)}
+    .contact-item:hover {border-color:var(--gold);color:#DEBD88}
     .contact-item span {font-size:12px;color:var(--muted-light)}
-    footer {background:var(--graphite);color:var(--muted-light);padding:27px 0;border-top:1px solid #344452}
+    footer {background:var(--graphite);color:var(--muted-light);padding:27px 0;border-top:1px solid #52627A}
     .footer-row {display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px}
     .footer-links {display:flex;gap:20px;flex-wrap:wrap}
-    .footer-links a:hover {color:var(--cyan)}
+    .footer-links a:hover {color:var(--gold)}
     /* Responsive layouts */
     @media(max-width:1050px) {
       .nav {flex-wrap:wrap;padding:14px 0;gap:12px}
@@ -211,7 +211,7 @@
             </div>
           </div>
           <figure class="portrait">
-            <img src="assets/Home-001-Headshot.png" alt="Professional headshot of Sam Brewster" fetchpriority="high">
+            <img src="assets/Home-01.png" alt="Professional headshot of Sam Brewster" fetchpriority="high">
           </figure>
         </div>
         <div class="highlights" aria-label="Professional highlights">
@@ -234,7 +234,7 @@
       <h3 class="category-heading"><span class="technical-label">01 /</span> Mechanical Design &amp; Product Development</h3>
       <div class="project-grid columns-2">
         <a class="project-card" href="projects.html#competition-robot">
-          <div class="project-media"><img class="" src="assets/Home-002-ME2110-Robot.png" alt="Autonomous Competition Robot" loading="lazy" decoding="async"></div>
+          <div class="project-media"><img class="" src="assets/Home-02.png" alt="Autonomous Competition Robot" loading="lazy" decoding="async"></div>
           <div class="card-body">
             <span class="technical-label">ME 2110</span>
             <h4>Autonomous Competition Robot</h4>
@@ -244,7 +244,7 @@
           </div>
         </a>
         <a class="project-card" href="projects.html#fan-drivetrain">
-          <div class="project-media"><img class="" src="assets/Home-003-Fan.svg" alt="Fan Assembly &amp; Drivetrain Design" loading="lazy" decoding="async"></div>
+          <div class="project-media"><img class="" src="assets/Home-03.png" alt="Fan Assembly &amp; Drivetrain Design" loading="lazy" decoding="async"></div>
           <div class="card-body">
             <span class="technical-label">ME 3180</span>
             <h4>Fan Assembly &amp; Drivetrain Design</h4>
@@ -259,7 +259,7 @@
       <h3 class="category-heading"><span class="technical-label">02 /</span> Robotics &amp; Mechatronics</h3>
       <div class="project-grid columns-3">
         <a class="project-card" href="projects.html#robotic-manipulation">
-          <div class="project-media"><img class="" src="assets/Home-004-Parallel-Robot.png" alt="Robotic Manipulation &amp; Motion Planning" loading="lazy" decoding="async"></div>
+          <div class="project-media"><img class="" src="assets/Home-04.png" alt="Robotic Manipulation &amp; Motion Planning" loading="lazy" decoding="async"></div>
           <div class="card-body">
             <span class="technical-label">ME 4451</span>
             <h4>Robotic Manipulation &amp; Motion Planning</h4>
@@ -269,7 +269,7 @@
           </div>
         </a>
         <a class="project-card" href="projects.html#mobile-robotics">
-          <div class="project-media"><img class="" src="assets/Home-005-Turtlebot.png" alt="Autonomous Mobile Robot Navigation" loading="lazy" decoding="async"></div>
+          <div class="project-media"><img class="" src="assets/Home-05.png" alt="Autonomous Mobile Robot Navigation" loading="lazy" decoding="async"></div>
           <div class="card-body">
             <span class="technical-label">ME 4451</span>
             <h4>Autonomous Mobile Robot Navigation</h4>
@@ -279,7 +279,7 @@
           </div>
         </a>
         <a class="project-card" href="projects.html#first-robotics">
-          <div class="project-media"><img class="" src="assets/Home-006-FIRST.png" alt="FIRST Robotics" loading="lazy" decoding="async"></div>
+          <div class="project-media"><img class="" src="assets/Home-06.png" alt="FIRST Robotics" loading="lazy" decoding="async"></div>
           <div class="card-body">
             <span class="technical-label">Extracurricular</span>
             <h4>FIRST Robotics</h4>
@@ -296,7 +296,7 @@
       <h3 class="category-heading"><span class="technical-label">03 /</span> Experimental R&amp;D &amp; Validation</h3>
       <div class="project-grid columns-1">
         <a class="project-card" href="projects.html#experimental-methods">
-          <div class="project-media"><img class="" src="assets/Home-009-ExperimentalMethods.png" alt="Experimental Methods" loading="lazy" decoding="async"></div>
+          <div class="project-media"><img class="" src="assets/Home-09.png" alt="Experimental Methods" loading="lazy" decoding="async"></div>
           <div class="card-body">
             <span class="technical-label">ME 3057</span>
             <h4>Experimental Methods</h4>
@@ -311,7 +311,7 @@
       <h3 class="category-heading"><span class="technical-label">04 /</span> Simulation &amp; Engineering Analysis</h3>
       <div class="project-grid columns-1">
         <a class="project-card" href="projects.html#airfoil-cfd">
-          <div class="project-media"><img class="" src="assets/Home-010-Airfoil.png" alt="Airfoil Computational Fluid Dynamics" loading="lazy" decoding="async"></div>
+          <div class="project-media"><img class="" src="assets/Home-10.png" alt="Airfoil Computational Fluid Dynamics" loading="lazy" decoding="async"></div>
           <div class="card-body">
             <span class="technical-label">ME 3340</span>
             <h4>Airfoil Computational Fluid Dynamics</h4>
@@ -399,14 +399,14 @@
           </div>
         <div class="about-photos">
             <figure>
-                <img src="assets/Home-008-TechTower.png"
+                <img src="assets/Home-08.png"
                      alt="Georgia Tech Campus"
                      loading="lazy">
                 <figcaption>Georgia Tech Campus</figcaption>
             </figure>
         
             <figure class="skydiving">
-                <img src="assets/Home-007-Skydiving.png"
+                <img src="assets/Home-07.png"
                      alt="Skydiving — USPA A License"
                      loading="lazy">
                 <figcaption>Skydiving — USPA A License</figcaption>
